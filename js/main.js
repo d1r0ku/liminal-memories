@@ -64,3 +64,27 @@ leaveBtn.addEventListener('click', () => {
 		isTransitioning = false;
 	}, 2000);
 });
+
+// Auto-adapt SVG viewports for mobile portrait screens
+function handleMobileViewBox() {
+	const landscapeSvg = document.querySelector('.landscape-svg');
+	const basementSvg = document.querySelector('.basement-svg');
+	const isPortrait = window.innerWidth < window.innerHeight;
+	
+	if (!landscapeSvg || !basementSvg) return;
+	
+	if (isPortrait) {
+		// En celular vertical enfocamos el tercio central donde están la casa, camino y señales
+		landscapeSvg.setAttribute('viewBox', '260 50 920 850');
+		basementSvg.setAttribute('viewBox', '240 0 800 720');
+	} else {
+		// En monitores o teléfono horizontal restauramos la vista panorámica completa
+		landscapeSvg.setAttribute('viewBox', '0 0 1440 900');
+		basementSvg.setAttribute('viewBox', '0 0 1280 720');
+	}
+}
+
+// Ejecuta al cargar y cada vez que cambia el tamaño o se rota el teléfono
+window.addEventListener('resize', handleMobileViewBox);
+window.addEventListener('orientationchange', handleMobileViewBox);
+handleMobileViewBox();
