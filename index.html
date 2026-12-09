@@ -186,15 +186,19 @@
         </g>
       </g>
 
-	    <!-- 2. LA COLINA CON HORIZONTE CURVO SUAVE (Extendida hacia abajo para pantallas altas) -->
-      <path id="hill-back" d="M-600,388 Q720,381 2040,388 L2040,2400 L-600,2400 Z" />
+	    <!-- ==========================================
+			 2. LA COLINA CON HORIZONTE CURVO SUAVE
+		=========================================== -->
+      <path id="hill-back" d="M-20,388 Q720,381 1460,388 L1460,920 L-20,920 Z" />
 
-      <path d="M510,2400 C610,680 688,530 708,385 L716,385 C696,530 635,680 545,2400 Z" fill="#2b3d0e" opacity="0.32" />
-      <path d="M930,2400 C830,680 752,530 732,385 L736,385 C758,530 845,680 950,2400 Z" fill="#2b3d0e" opacity="0.22" />
+      <path d="M510,900 C610,680 688,530 708,385 L716,385 C696,530 635,680 545,900 Z" fill="#2b3d0e" opacity="0.32" />
+      <path d="M930,900 C830,680 752,530 732,385 L736,385 C758,530 845,680 950,900 Z" fill="#2b3d0e" opacity="0.22" />
 
-	    <!-- 3. EL CAMINO CON PERSPECTIVA REAL (Extendido hacia abajo hasta y=2400) -->
-      <path d="M708,385 C692,520 620,680 460,2400 L980,2400 C820,680 748,520 732,385 Z" fill="#8d9678" opacity="0.45" />
-      <path id="road-path" d="M710,385 C695,520 625,680 470,2400 L970,2400 C815,680 745,520 730,385 Z" fill="url(#pathGradient)" />
+	    <!-- ==========================================
+			 3. EL CAMINO CON CURVA DE PERSPECTIVA REAL
+		=========================================== -->
+      <path d="M708,385 C692,520 620,680 508,900 L932,900 C820,680 748,520 732,385 Z" fill="#8d9678" opacity="0.45" />
+      <path id="road-path" d="M710,385 C695,520 625,680 518,900 L922,900 C815,680 745,520 730,385 Z" fill="url(#pathGradient)" />
 
 	    <!-- ==========================================
 			 4. CERCAS BLANCAS
@@ -295,10 +299,8 @@
 			 CAPA PRINCIPAL DEL SÓTANO
 		=========================================== -->
       <g class="basement-ambient">
-          <!-- Fondo base que cubre todo el alto del móvil -->
-		<rect x="-400" y="-800" width="2080" height="2400" fill="#9c8e78" />
-          <!-- Techo extendido hacia arriba (y = -800) -->
-		<polygon points="-400,-800 1680,-800 1680,145 735,105 660,65 525,75 260,155 -400,140" fill="url(#ceilingGrad)" />
+        <rect width="1280" height="720" fill="#9c8e78" />
+        <polygon points="0,0 1280,0 1280,145 735,105 660,65 525,75 260,155 0,140" fill="url(#ceilingGrad)" />
 
 	      <!-- ZONA IZQUIERDA -->
         <polygon points="0,140 265,155 265,455 0,468" fill="#a89c87" />
@@ -364,8 +366,8 @@
 	      <!-- Pared derecha principal -->
         <polygon points="815,112 1280,145 1280,525 815,505" fill="url(#creamWallRight)" />
 
-          <!-- ALFOMBRA BEIGE AMPLIA (Extendida hacia abajo para móviles altos) -->
-		<polygon points="-400,468 265,455 532,498 752,498 838,502 1154,504 1680,525 1680,1600 -400,1600" fill="url(#carpetGrad)" />
+	      <!-- ALFOMBRA BEIGE AMPLIA -->
+        <polygon points="0,468 265,455 532,498 752,498 838,502 1154,504 1280,525 1280,720 0,720" fill="url(#carpetGrad)" />
 
         <polyline points="0,468 265,455 516,496" fill="none" stroke="#857761" stroke-width="4" opacity="0.6" />
         <polyline points="752,498 838,502 1154,504 1280,525" fill="none" stroke="#857761" stroke-width="4" opacity="0.6" />
