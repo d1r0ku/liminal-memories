@@ -65,37 +65,21 @@ leaveBtn.addEventListener('click', () => {
 	}, 2000);
 });
 
-// Responsive Dynamic ViewBox: ajusta cielo y suelo sin recortar el ancho en móviles
-function handleResponsiveViewBox() {
-	const landscapeSvg = document.querySelector('.landscape-svg');
-	const basementSvg = document.querySelector('.basement-svg');
-	if (!landscapeSvg || !basementSvg) return;
-	
-	const w = window.innerWidth;
-	const h = window.innerHeight;
-	const ratio = h / w; // Por ejemplo, 16/9 = ~1.77 o 20/9 = ~2.22 en celulares altos
-	
-	// Si es pantalla panorámica (laptop o monitor de escritorio)
-	if (w >= h || ratio <= 1.1) {
-		landscapeSvg.setAttribute('viewBox', '0 0 1440 900');
-		basementSvg.setAttribute('viewBox', '0 0 1280 720');
-		return;
+// Centrar vista panorámica automáticamente en móviles verticales
+function centerMobileScroll() {
+	if (window.innerWidth <= 768 && window.innerHeight > window.innerWidth) {
+		const landscape = document.getElementById('landscape-background');
+		const basement = document.getElementById('basement-interior');
+		
+		if (landscape) {
+			landscape.scrollLeft = (landscape.scrollWidth - landscape.clientWidth) / 2;
+		}
+		if (basement) {
+			// Centra ligeramente hacia la escalera y el cuarto azul donde está Soku
+			basement.scrollLeft = (basement.scrollWidth - basement.clientWidth) * 0.58;
+		}
 	}
-	
-	// Si es pantalla vertical (móvil o tablet en vertical):
-	// Mantenemos TODO el ancho visible de 0 a 1440 para que las señales NUNCA se corten.
-	const targetHeight = 1440 * ratio;
-	// Centramos la casa verticalmente con suficiente cielo y sendero
-	const startY = 380 - (targetHeight * 0.42);
-	
-	landscapeSvg.setAttribute('viewBox', `0 ${startY} 1440 ${targetHeight}`);
-	
-	// Para el sótano vertical:
-	const targetBasementH = 1280 * ratio;
-	const startBasementY = 380 - (targetBasementH * 0.45);
-	basementSvg.setAttribute('viewBox', `0 ${startBasementY} 1280 ${targetBasementH}`);
 }
 
-window.addEventListener('resize', handleResponsiveViewBox);
-window.addEventListener('orientationchange', handleResponsiveViewBox);
-handleResponsiveViewBox();
+window.addEventListener('load', centerMobileScroll);
+window.addEventListener('resize', centerMobileScroll);

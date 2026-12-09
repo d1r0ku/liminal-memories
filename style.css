@@ -499,3 +499,81 @@ body.theme-night .scared-anime-marks {
 	animation: scaredTremble 0.45s infinite ease-in-out;
 }
 
+/* =======================================================
+   MOBILE PORTRAIT ADAPTATION (NO TOCA LA VISTA DE LAPTOP)
+======================================================= */
+@media (max-width: 768px) and (orientation: portrait) {
+	/* Permitir desplazamiento horizontal panorámico en pantalla táctil */
+	#landscape-background,
+	#basement-interior {
+		overflow-x: auto;
+		overflow-y: hidden;
+		-webkit-overflow-scrolling: touch;
+		scrollbar-width: none; /* Firefox */
+	}
+
+	#landscape-background::-webkit-scrollbar,
+	#basement-interior::-webkit-scrollbar {
+		display: none; /* Chrome / Safari */
+	}
+
+	/* El SVG mantiene su proporción panorámica real sin recortar ni aplastar */
+	.landscape-svg {
+		position: relative;
+		width: 165vh;
+		min-width: 100vw;
+		height: 100dvh;
+	}
+
+	.basement-svg {
+		width: 178vh;
+		min-width: 100vw;
+		height: 100dvh;
+		object-fit: fill;
+	}
+
+	/* Posición de sol y luna adaptada a móvil */
+	.sun {
+		width: 115px;
+		height: 115px;
+		top: 16%;
+		right: 10%;
+	}
+
+	.moon {
+		width: 95px;
+		height: 95px;
+		top: 17%;
+		left: 10%;
+	}
+
+	/* Ajuste de márgenes de UI para que no choque con la barra del navegador */
+	#ui-container {
+		padding: 1.4rem 1.2rem 1.8rem;
+		height: 100dvh;
+	}
+
+	.title {
+		font-size: 2rem;
+	}
+
+	.subtitle {
+		font-size: 0.85rem;
+		padding: 0 0.8rem;
+	}
+
+	.footer {
+		justify-content: center;
+	}
+
+	.footer-left {
+		flex-wrap: wrap;
+		justify-content: center;
+		gap: 0.5rem;
+	}
+
+	.nav-pill {
+		font-size: 0.8rem;
+		padding: 0.45rem 0.95rem;
+	}
+}
