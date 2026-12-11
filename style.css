@@ -1,3 +1,4 @@
+/* ⋆˙⟡ reinicio base y fuente general */
 * {
 	margin: 0;
 	padding: 0;
@@ -14,9 +15,7 @@ body, html {
 	transition: color 1s ease;
 }
 
-/* =======================================================
-   THEME PALETTES (DAY / NIGHT)
-======================================================= */
+/* ༘⋆ colores y luces para modo día */
 body.theme-day { color: #162536; }
 body.theme-day #landscape-background {
 	background: linear-gradient(180deg, #3c7ac2 0%, #5591d4 45%, #7ab0e8 80%);
@@ -46,7 +45,7 @@ body.theme-day .nav-pill {
 	box-shadow: 0 4px 12px rgba(23, 36, 51, 0.1);
 }
 
-/* NIGHT THEME (EXTERIOR) */
+/* ⋆˙⟡ colores, sombras y luces cálidas para modo noche */
 body.theme-night { color: #c9d5e3; }
 body.theme-night #landscape-background {
 	background: linear-gradient(180deg, #050811 0%, #0d1522 50%, #162233 85%);
@@ -99,9 +98,7 @@ body.theme-night .nav-pill {
 	box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
 }
 
-/* =======================================================
-   LANDSCAPE & CELESTIAL BODIES
-======================================================= */
+/* ༘⋆ paisaje exterior, sol y luna */
 #landscape-background {
 	position: fixed;
 	top: 0;
@@ -155,9 +152,7 @@ body.theme-night .moon { transform: translate(0, 0); }
 	z-index: 2;
 }
 
-/* =======================================================
-   INTERACTIVE HOUSE, SOKU PEEKING, FENCES & SIGNS
-======================================================= */
+/* ⋆˙⟡ puerta interactiva de la casa y soku asomándose al pasar el cursor */
 .house-group {
 	cursor: pointer;
 }
@@ -180,7 +175,6 @@ body.theme-night .moon { transform: translate(0, 0); }
 	transition: opacity 0.4s ease, filter 1.4s ease;
 }
 
-/* Soku asomándose por el pasillo cuando haces hover sobre la casa */
 #soku-porch-peek {
 	opacity: 0;
 	transform: translate(-5px, 2px);
@@ -192,7 +186,6 @@ body.theme-night .moon { transform: translate(0, 0); }
 	transform: translate(1.2px, 0px);
 }
 
-/* Al hacer clic para entrar, Soku da un pasito hacia adentro antes de que entremos */
 body.walking-in #soku-porch-peek {
 	opacity: 0;
 	transform: translate(-7px, 2px);
@@ -219,9 +212,7 @@ body.walking-in #hallway-light-fill {
 	pointer-events: none;
 }
 
-/* =======================================================
-   WALKING PATH TRANSITION
-======================================================= */
+/* ༘⋆ animaciones de caminata al entrar y salir de la casa */
 @keyframes walkToDoor {
 	0%   { transform: scale(1) translateY(0px); }
 	18%  { transform: scale(1.16) translateY(-10px); }
@@ -261,9 +252,7 @@ body.door-fade-active #doorway-fade {
 	opacity: 1;
 }
 
-/* =======================================================
-   BASEMENT INTERIOR + DAY / NIGHT + SOKU IN BLUE ROOM
-======================================================= */
+/* ⋆˙⟡ interior del sótano, cuarto azul y soku escondiéndose en el armario de noche */
 #basement-interior {
 	position: fixed;
 	top: 0;
@@ -290,7 +279,6 @@ body.door-fade-active #doorway-fade {
 	transition: filter 1.2s ease;
 }
 
-/* De DÍA: puerta oscura izquierda abierta, Soku frente al armario abierto a medio camino */
 #left-dark-door-leaf {
 	transform-origin: 22px 189px;
 	transform: scaleX(0.08);
@@ -304,7 +292,6 @@ body.door-fade-active #doorway-fade {
 	transition: opacity 1.1s ease;
 }
 
-/* Puerta derecha del armario: abierta a medio camino en el día */
 #wardrobe-right-door {
 	transform-origin: 1084px 255px;
 	transform: scaleX(0.38);
@@ -323,7 +310,6 @@ body.door-fade-active #doorway-fade {
 	transition: opacity 0.45s ease, transform 0.5s ease;
 }
 
-/* De NOCHE: sótano oscuro, Soku se mete al armario y deja una rendija con su mechón crespo */
 body.theme-night .basement-ambient {
 	filter: brightness(0.28) contrast(1.18) saturate(0.82);
 }
@@ -349,7 +335,6 @@ body.theme-night #blue-room-floor-spill {
 	opacity: 1;
 }
 
-/* Soku se esconde adentro del armario y ajusta la puerta dejando una rendijita */
 body.theme-night #soku-blue-room-day {
 	opacity: 0;
 	transform: translateX(-14px);
@@ -361,6 +346,7 @@ body.theme-night #wardrobe-right-door {
 	transition-delay: 0.2s;
 }
 
+/* ༘⋆ temblor nervioso de soku y las gotitas anime dentro del armario */
 @keyframes scaredTremble {
 	0%, 100% { transform: translate(0, 0); }
 	20%      { transform: translate(-0.9px, 0.4px); }
@@ -372,6 +358,10 @@ body.theme-night #wardrobe-right-door {
 body.theme-night #soku-hiding-curls {
 	opacity: 1;
 	animation: scaredTremble 0.38s infinite ease-in-out 0.45s;
+}
+
+body.theme-night .scared-anime-marks {
+	animation: scaredTremble 0.45s infinite ease-in-out;
 }
 
 .flash-vignette {
@@ -414,9 +404,7 @@ body.view-outside .header {
 	transition: opacity 0.65s ease, transform 0.65s ease;
 }
 
-/* =======================================================
-   CANVAS THREE.JS
-======================================================= */
+/* ⋆˙⟡ lienzo 3d y control de clics según si estás afuera o adentro */
 #webgl-canvas {
 	position: fixed;
 	top: 0;
@@ -428,9 +416,15 @@ body.view-outside .header {
 	pointer-events: none;
 }
 
-/* =======================================================
-   UI CONTAINER
-======================================================= */
+body.view-outside #webgl-canvas {
+	pointer-events: none;
+}
+
+body.view-inside #webgl-canvas {
+	pointer-events: auto;
+}
+
+/* ༘⋆ interfaz flotante: título, botones inferiores y tarjeta de cada caja */
 #ui-container {
 	position: fixed;
 	top: 0;
@@ -451,17 +445,40 @@ body.view-outside .header {
 .subtitle { font-size: 1rem; font-weight: 500; margin-top: 0.3rem; }
 
 #box-info {
-	align-self: flex-start;
-	padding: 1.4rem 1.8rem;
-	border-radius: 18px;
+	position: fixed;
+	bottom: 5.2rem;
+	left: 50%;
+	transform: translateX(-50%);
+	background: rgba(18, 22, 28, 0.78);
 	backdrop-filter: blur(10px);
-	max-width: 340px;
-	pointer-events: auto;
-	transition: opacity 0.3s ease, transform 0.3s ease;
+	-webkit-backdrop-filter: blur(10px);
+	border: 1px solid rgba(255, 255, 255, 0.18);
+	border-radius: 16px;
+	padding: 0.85rem 1.4rem;
+	text-align: center;
+	color: #f8fafc;
+	pointer-events: none;
+	transition: opacity 0.25s ease, transform 0.25s ease;
+	z-index: 20;
+	max-width: 90vw;
 }
 
 #box-info.hidden, .hidden {
 	display: none !important;
+	opacity: 0;
+	transform: translate(-50%, 10px);
+}
+
+#box-info h2 {
+	font-size: 1.05rem;
+	font-weight: 700;
+	margin-bottom: 0.2rem;
+	color: #fff3d1;
+}
+
+#box-info p {
+	font-size: 0.82rem;
+	opacity: 0.88;
 }
 
 .retro-btn, .nav-pill {
@@ -488,36 +505,21 @@ body.view-outside .header {
 }
 .nav-pill:hover, .retro-btn:hover { transform: translateY(-2px); }
 
-@keyframes scaredTremble {
-	0%, 100% { transform: translate(0, 0); }
-	25%      { transform: translate(-0.8px, 0.4px); }
-	50%      { transform: translate(0.8px, -0.3px); }
-	75%      { transform: translate(-0.5px, -0.4px); }
-}
-
-body.theme-night .scared-anime-marks {
-	animation: scaredTremble 0.45s infinite ease-in-out;
-}
-
-/* =======================================================
-   MOBILE PORTRAIT ADAPTATION (NO TOCA LA VISTA DE LAPTOP)
-======================================================= */
+/* ⋆˙⟡ adaptación panorámica para celular vertical */
 @media (max-width: 768px) and (orientation: portrait) {
-	/* Permitir desplazamiento horizontal panorámico en pantalla táctil */
 	#landscape-background,
 	#basement-interior {
 		overflow-x: auto;
 		overflow-y: hidden;
 		-webkit-overflow-scrolling: touch;
-		scrollbar-width: none; /* Firefox */
+		scrollbar-width: none;
 	}
 
 	#landscape-background::-webkit-scrollbar,
 	#basement-interior::-webkit-scrollbar {
-		display: none; /* Chrome / Safari */
+		display: none;
 	}
 
-	/* El SVG mantiene su proporción panorámica real sin recortar ni aplastar */
 	.landscape-svg {
 		position: relative;
 		width: 165vh;
@@ -532,7 +534,6 @@ body.theme-night .scared-anime-marks {
 		object-fit: fill;
 	}
 
-	/* Posición de sol y luna adaptada a móvil */
 	.sun {
 		width: 115px;
 		height: 115px;
@@ -547,7 +548,6 @@ body.theme-night .scared-anime-marks {
 		left: 10%;
 	}
 
-	/* Ajuste de márgenes de UI para que no choque con la barra del navegador */
 	#ui-container {
 		padding: 1.4rem 1.2rem 1.8rem;
 		height: 100dvh;

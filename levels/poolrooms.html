@@ -1,0 +1,754 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Level 37: Poolrooms — Liminal Memories</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* ⋆˙⟡ estilos base y colores de la piscina */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      user-select: none;
+    }
+
+    body {
+      font-family: 'Quicksand', sans-serif;
+      width: 100vw;
+      height: 100vh;
+      overflow: hidden;
+      background: #141c1b;
+      color: #f4f7f6;
+    }
+
+    /* ༘⋆ capas para alternar entre la entrada y el río subterráneo */
+    .scene-layer {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      transition: opacity 0.7s ease, transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .scene-svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    body.view-entrance #pool-entrance-view {
+      opacity: 1;
+      pointer-events: auto;
+      transform: scale(1);
+    }
+    body.view-entrance #pool-river-view {
+      opacity: 0;
+      pointer-events: none;
+      transform: scale(1.06);
+    }
+
+    body.view-river #pool-entrance-view {
+      opacity: 0;
+      pointer-events: none;
+      transform: scale(1.18);
+    }
+    body.view-river #pool-river-view {
+      opacity: 1;
+      pointer-events: auto;
+      transform: scale(1);
+    }
+
+    /* ⋆˙⟡ brillos y hover de los escalones y flotadores */
+    #pool-stairs-hotspot {
+      cursor: pointer;
+      transition: filter 0.3s ease;
+    }
+    #pool-stairs-hotspot:hover {
+      filter: brightness(1.18) drop-shadow(0 0 14px rgba(136, 227, 235, 0.45));
+    }
+
+    .blog-prop {
+      cursor: pointer;
+    }
+    .blog-prop-inner {
+      transition: transform 0.35s ease, filter 0.35s ease;
+    }
+    .blog-prop:hover .blog-prop-inner {
+      transform: translateY(-7px) scale(1.06);
+      filter: drop-shadow(0 0 18px rgba(215, 165, 255, 0.95));
+    }
+
+    /* ༘⋆ movimiento suave de los flotadores en el agua y la neblina */
+    @keyframes floatBob {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+    .float-bob-1 { animation: floatBob 3.4s ease-in-out infinite; }
+    .float-bob-2 { animation: floatBob 4.1s ease-in-out infinite 1.1s; }
+    .float-bob-3 { animation: floatBob 3.8s ease-in-out infinite 0.5s; }
+    .float-bob-4 { animation: floatBob 4.4s ease-in-out infinite 1.7s; }
+
+    @keyframes mistDrift {
+      0%, 100% { transform: translateX(0px); opacity: 0.22; }
+      50% { transform: translateX(22px); opacity: 0.34; }
+    }
+    .mist-layer { animation: mistDrift 12s ease-in-out infinite; }
+
+    /* ⋆˙⟡ fundido oscuro al bajar o subir por las escaleras */
+    #water-fade {
+      position: fixed;
+      inset: 0;
+      background: #102422;
+      opacity: 0;
+      pointer-events: none;
+      z-index: 40;
+      transition: opacity 0.45s ease;
+    }
+    #water-fade.active {
+      opacity: 1;
+    }
+
+    /* ༘⋆ título, subtítulo y botoncitos flotantes */
+    #ui-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 20;
+      pointer-events: none;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 2rem 2.5rem;
+    }
+
+    .header {
+      text-align: center;
+      text-shadow: 0 2px 14px rgba(0, 0, 0, 0.65);
+    }
+
+    .title {
+      font-size: 2.35rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .subtitle {
+      font-size: 0.95rem;
+      opacity: 0.85;
+      margin-top: 0.25rem;
+    }
+
+    .footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .footer-left {
+      display: flex;
+      gap: 0.75rem;
+      pointer-events: auto;
+    }
+
+    .nav-pill {
+      background: rgba(18, 26, 26, 0.72);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      color: #f4f7f6;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      padding: 0.55rem 1.2rem;
+      border-radius: 999px;
+      font-family: 'Quicksand', sans-serif;
+      font-size: 0.88rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .nav-pill:hover {
+      background: rgba(45, 72, 70, 0.85);
+      transform: translateY(-2px);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* ⋆˙⟡ ventanita modal para leer cada recuerdo */
+    #entry-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background: rgba(10, 18, 18, 0.72);
+      backdrop-filter: blur(8px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+      transition: opacity 0.3s ease;
+    }
+
+    .entry-card {
+      background: #182625;
+      border: 1px solid rgba(155, 232, 240, 0.28);
+      border-radius: 22px;
+      max-width: 540px;
+      width: 100%;
+      padding: 2rem;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+      user-select: text;
+    }
+
+    .entry-tag {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #88e3eb;
+      background: rgba(136, 227, 235, 0.12);
+      padding: 0.25rem 0.7rem;
+      border-radius: 999px;
+      margin-bottom: 0.75rem;
+    }
+
+    .entry-card h2 {
+      font-size: 1.5rem;
+      margin-bottom: 0.35rem;
+      color: #ffffff;
+    }
+
+    .entry-date {
+      font-size: 0.8rem;
+      opacity: 0.65;
+      margin-bottom: 1.2rem;
+    }
+
+    .entry-body {
+      font-size: 0.98rem;
+      line-height: 1.65;
+      color: #dce8e6;
+      margin-bottom: 1.6rem;
+      white-space: pre-line;
+    }
+
+    .dream-vignette {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 15;
+      background: radial-gradient(circle at center, transparent 52%, rgba(6, 12, 12, 0.68) 100%);
+    }
+  </style>
+</head>
+<body class="view-entrance">
+
+  <!-- ⋆˙⟡ vista 1: entrada a la piscina con la carita :) y los pasamanos -->
+  <div id="pool-entrance-view" class="scene-layer">
+    <svg class="scene-svg" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
+      <defs>
+        <pattern id="wallTiles" width="24" height="24" patternUnits="userSpaceOnUse">
+          <rect width="24" height="24" fill="#a8a397" />
+          <path d="M24,0 L0,0 L0,24" fill="none" stroke="#858075" stroke-width="1.2" />
+        </pattern>
+
+        <pattern id="floorCarpetTiles" width="90" height="65" patternUnits="userSpaceOnUse" patternTransform="skewX(-38)">
+          <rect width="90" height="65" fill="#6b5638" />
+          <rect x="2" y="2" width="86" height="61" fill="#786140" />
+          <line x1="0" y1="0" x2="90" y2="0" stroke="#4f3e27" stroke-width="3" />
+          <line x1="0" y1="0" x2="0" y2="65" stroke="#4f3e27" stroke-width="3" />
+        </pattern>
+
+        <linearGradient id="poolWaterGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#2c4542" />
+          <stop offset="45%" stop-color="#486e68" />
+          <stop offset="100%" stop-color="#618c84" />
+        </linearGradient>
+
+        <linearGradient id="chromeRail" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#ffffff" />
+          <stop offset="30%" stop-color="#b4bec2" />
+          <stop offset="65%" stop-color="#525c61" />
+          <stop offset="100%" stop-color="#eef5f7" />
+        </linearGradient>
+
+        <filter id="dreamGlow" x="-20%" y="-20%" width="140%" height="140%">
+          <feGaussianBlur stdDeviation="4" result="blur" />
+          <feComposite in="SourceGraphic" in2="blur" operator="over" />
+        </filter>
+
+        <filter id="fogBlur" x="-20%" y="-20%" width="140%" height="140%">
+          <feGaussianBlur stdDeviation="24" />
+        </filter>
+      </defs>
+
+      <!-- ༘⋆ fondo de agua y paredes de la habitación -->
+      <rect width="1440" height="900" fill="url(#poolWaterGrad)" />
+
+      <polygon points="0,0 530,0 530,335 0,485" fill="url(#wallTiles)" />
+      <polygon points="485,0 530,0 530,335 485,348" fill="#59554d" opacity="0.45" />
+
+      <polygon points="530,0 1440,0 1440,415 530,315" fill="#998f70" />
+      <polygon points="530,310 1440,410 1440,428 530,324" fill="#211f18" />
+
+      <!-- ⋆˙⟡ ventanas oscuras del fondo -->
+      <g transform="translate(690, 26)">
+        <rect x="0" y="0" width="160" height="258" fill="#182024" stroke="#2d2219" stroke-width="10" />
+        <rect x="14" y="22" width="58" height="44" fill="#7d9aa6" opacity="0.7" />
+        <rect x="88" y="84" width="58" height="48" fill="#9ebbc7" opacity="0.75" />
+        <rect x="14" y="146" width="58" height="44" fill="#58707a" opacity="0.6" />
+        <line x1="80" y1="0" x2="80" y2="258" stroke="#2d2219" stroke-width="8" />
+        <line x1="0" y1="65" x2="160" y2="65" stroke="#2d2219" stroke-width="7" />
+        <line x1="0" y1="130" x2="160" y2="130" stroke="#2d2219" stroke-width="7" />
+        <line x1="0" y1="195" x2="160" y2="195" stroke="#2d2219" stroke-width="7" />
+      </g>
+
+      <g transform="translate(1150, 12) skewY(6)">
+        <rect x="0" y="0" width="235" height="335" fill="#182024" stroke="#2d2219" stroke-width="12" />
+        <rect x="18" y="95" width="88" height="65" fill="#c9e2ed" opacity="0.85" />
+        <rect x="128" y="175" width="88" height="68" fill="#e6f6fc" opacity="0.9" />
+        <rect x="18" y="255" width="88" height="58" fill="#7e9ca8" opacity="0.65" />
+        <line x1="117" y1="0" x2="117" y2="335" stroke="#2d2219" stroke-width="10" />
+        <line x1="0" y1="84" x2="235" y2="84" stroke="#2d2219" stroke-width="9" />
+        <line x1="0" y1="168" x2="235" y2="168" stroke="#2d2219" stroke-width="9" />
+        <line x1="0" y1="252" x2="235" y2="252" stroke="#2d2219" stroke-width="9" />
+      </g>
+
+      <!-- ༘⋆ carita sonriente dibujada en los azulejos -->
+      <g transform="translate(275, 225) rotate(-5)" opacity="0.88">
+        <circle cx="0" cy="0" r="88" fill="none" stroke="#181818" stroke-width="14" />
+        <path d="M-24,-34 L-24,-6 M24,-34 L24,-6" stroke="#181818" stroke-width="13" stroke-linecap="round" />
+        <path d="M-48,14 Q0,66 52,8" fill="none" stroke="#181818" stroke-width="13" stroke-linecap="round" />
+      </g>
+
+      <!-- ⋆˙⟡ zona clicable del agua y los escalones sumergidos -->
+      <g id="pool-stairs-hotspot">
+        <polygon points="0,485 530,324 1440,428 1440,900 0,900" fill="url(#poolWaterGrad)" />
+
+        <g>
+          <rect x="752" y="346" width="52" height="145" fill="#cbc8be" />
+          <rect x="742" y="346" width="72" height="14" fill="#dedbd1" />
+          <rect x="752" y="425" width="52" height="66" fill="#466b65" opacity="0.65" />
+        </g>
+
+        <g>
+          <rect x="1162" y="395" width="60" height="185" fill="#cbc8be" />
+          <rect x="1150" y="395" width="84" height="16" fill="#dedbd1" />
+          <rect x="1162" y="485" width="60" height="95" fill="#466b65" opacity="0.65" />
+        </g>
+
+        <polygon points="180,455 530,350 1440,565 1440,645 530,425 290,505" fill="#59827b" opacity="0.55" />
+        <polygon points="290,505 530,425 1440,645 1440,730 530,500 410,565" fill="#496e68" opacity="0.6" />
+        <polygon points="410,565 530,500 1440,730 1440,825 530,585 540,635" fill="#3b5c57" opacity="0.65" />
+
+        <ellipse cx="1180" cy="460" rx="140" ry="22" fill="#a8d8d0" opacity="0.16" />
+        <ellipse cx="760" cy="415" rx="95" ry="15" fill="#a8d8d0" opacity="0.14" />
+      </g>
+
+      <!-- ༘⋆ bordillo blanco, piso café y pasamanos cromados -->
+      <polygon points="0,375 1365,900 1120,900 0,432" fill="#d9d7d0" />
+      <polygon points="0,432 1120,900 0,900" fill="url(#floorCarpetTiles)" />
+      <line x1="0" y1="432" x2="1120" y2="900" stroke="#9e9b91" stroke-width="3" />
+
+      <g filter="url(#dreamGlow)" pointer-events="none">
+        <ellipse cx="78" cy="472" rx="22" ry="9" fill="#9ea8ab" stroke="#454d50" stroke-width="2" />
+        <path d="M78,472 L62,360 C58,332 82,315 118,325 L625,425 C648,430 656,445 654,475 L650,515"
+              fill="none" stroke="url(#chromeRail)" stroke-width="18" stroke-linecap="round" />
+        <path d="M78,472 L62,360 C58,332 82,315 118,325 L625,425 C648,430 656,445 654,475 L650,515"
+              fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round" opacity="0.7" />
+      </g>
+
+      <g filter="url(#dreamGlow)" pointer-events="none">
+        <ellipse cx="792" cy="730" rx="26" ry="11" fill="#9ea8ab" stroke="#454d50" stroke-width="2" />
+        <path d="M792,730 L805,545 C808,505 845,485 895,500 L1115,568 C1138,576 1144,598 1138,645 L1128,715"
+              fill="none" stroke="url(#chromeRail)" stroke-width="22" stroke-linecap="round" />
+        <path d="M792,730 L805,545 C808,505 845,485 895,500 L1115,568 C1138,576 1144,598 1138,645 L1128,715"
+              fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round" opacity="0.75" />
+      </g>
+    </svg>
+  </div>
+
+  <!-- ⋆˙⟡ vista 2: río subterráneo con hongos gigantes y flotadores morados -->
+  <div id="pool-river-view" class="scene-layer">
+    <svg class="scene-svg" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
+      <defs>
+        <pattern id="domeTiles" width="28" height="28" patternUnits="userSpaceOnUse">
+          <rect width="28" height="28" fill="#375e5a" />
+          <path d="M28,0 L0,0 L0,28" fill="none" stroke="#1f3835" stroke-width="1.5" />
+        </pattern>
+
+        <pattern id="riverFloorTiles" width="22" height="16" patternUnits="userSpaceOnUse" patternTransform="skewX(-32)">
+          <rect width="22" height="16" fill="none" />
+          <path d="M22,0 L0,0 L0,16" fill="none" stroke="#24665f" stroke-width="1.1" opacity="0.32" />
+        </pattern>
+
+        <radialGradient id="ceilingLampGlow" cx="0.5" cy="0.14" r="0.62">
+          <stop offset="0%" stop-color="#e8fffc" stop-opacity="0.9" />
+          <stop offset="22%" stop-color="#8be8de" stop-opacity="0.4" />
+          <stop offset="65%" stop-color="#284f4b" stop-opacity="0.18" />
+          <stop offset="100%" stop-color="#112422" stop-opacity="0.35" />
+        </radialGradient>
+
+        <linearGradient id="lazyRiverWater" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#9efcf0" />
+          <stop offset="48%" stop-color="#60cfc2" />
+          <stop offset="100%" stop-color="#2d7a72" />
+        </linearGradient>
+
+        <radialGradient id="mushroomCapRed" cx="0.4" cy="0.3" r="0.65">
+          <stop offset="0%" stop-color="#a8322d" />
+          <stop offset="65%" stop-color="#6e1d1a" />
+          <stop offset="100%" stop-color="#3d0f0d" />
+        </radialGradient>
+      </defs>
+
+      <!-- ༘⋆ techo de azulejos, neblina y lámpara cenital -->
+      <rect width="1440" height="900" fill="url(#domeTiles)" />
+      <rect width="1440" height="900" fill="url(#ceilingLampGlow)" />
+
+      <g class="mist-layer" pointer-events="none">
+        <path d="M80,260 Q150,185 240,210 Q320,145 415,205 Q495,225 540,295 L50,325 Z" fill="#b4ded9" opacity="0.22" />
+        <path d="M470,210 Q550,140 650,175 Q740,120 845,180 Q930,195 985,265 L440,290 Z" fill="#b4ded9" opacity="0.18" />
+        <path d="M880,285 Q965,215 1065,250 Q1155,220 1245,285 Q1330,300 1390,360 L850,375 Z" fill="#b4ded9" opacity="0.2" />
+      </g>
+
+      <ellipse cx="420" cy="430" rx="340" ry="85" fill="#9ad1cb" opacity="0.22" filter="url(#fogBlur)" pointer-events="none" />
+      <ellipse cx="980" cy="450" rx="360" ry="90" fill="#9ad1cb" opacity="0.24" filter="url(#fogBlur)" pointer-events="none" />
+
+      <rect x="692" y="95" width="56" height="42" rx="6" fill="#e6fffc" filter="url(#dreamGlow)" />
+
+      <!-- ⋆˙⟡ colinas de césped oscuro y canal del río turquesa -->
+      <path d="M-40,560 Q280,400 680,555 Q1080,425 1480,530 L1480,900 L-40,900 Z" fill="#16211c" />
+      <path d="M620,545 Q960,445 1480,530 L1480,900 L660,900 Z" fill="#121c18" />
+
+      <path d="M-60,820 C220,670 520,622 735,598 C960,574 1180,594 1490,634 L1490,772 C1180,715 975,695 795,738 C595,785 405,845 235,915 L-60,915 Z"
+            fill="url(#lazyRiverWater)" />
+      <path d="M-60,820 C220,670 520,622 735,598 C960,574 1180,594 1490,634 L1490,772 C1180,715 975,695 795,738 C595,785 405,845 235,915 L-60,915 Z"
+            fill="url(#riverFloorTiles)" />
+
+      <path d="M-60,820 C220,670 520,622 735,598 C960,574 1180,594 1490,634"
+            fill="none" stroke="#85aba6" stroke-width="14" stroke-linecap="round" />
+      <path d="M235,915 C405,845 595,785 795,738 C975,695 1180,715 1490,772"
+            fill="none" stroke="#7aa19c" stroke-width="18" stroke-linecap="round" />
+
+      <g transform="translate(-8, 495) rotate(-12)" pointer-events="none">
+        <ellipse cx="0" cy="0" rx="34" ry="52" fill="#b84a27" />
+        <path d="M-24,-32 Q8,-18 28,-28 L24,-6 Q4,4 -30,-8 Z" fill="#d9dedd" opacity="0.85" />
+        <path d="M-28,16 Q6,26 26,14 L18,36 Q-2,44 -22,34 Z" fill="#d9dedd" opacity="0.85" />
+      </g>
+
+      <!-- ༘⋆ flotadores quietos descansando sobre el pasto oscuro -->
+      <g class="blog-prop" data-entry-index="4" transform="translate(385, 585) scale(0.95)">
+        <g class="blog-prop-inner">
+          <ellipse cx="0" cy="21" rx="84" ry="22" fill="#0b120f" opacity="0.7" />
+          <ellipse cx="0" cy="14" rx="84" ry="25" fill="#594370" />
+          <ellipse cx="0" cy="5" rx="85" ry="25" fill="#957ab8" />
+          <path d="M-58,-4 Q0,-18 58,-4" fill="none" stroke="#c8b3e6" stroke-width="4" stroke-linecap="round" opacity="0.85" />
+          <ellipse cx="0" cy="4" rx="40" ry="11" fill="#16211c" />
+          <path d="M-48,-8 L-48,-18 L-24,-18 L-24,-8" fill="none" stroke="#18151c" stroke-width="6" stroke-linecap="round" />
+          <path d="M24,-8 L24,-18 L48,-18 L48,-8" fill="none" stroke="#18151c" stroke-width="6" stroke-linecap="round" />
+        </g>
+      </g>
+
+      <g class="blog-prop" data-entry-index="5" transform="translate(940, 560) scale(0.56)">
+        <g class="blog-prop-inner">
+          <ellipse cx="0" cy="21" rx="84" ry="22" fill="#0b120f" opacity="0.75" />
+          <ellipse cx="0" cy="14" rx="84" ry="25" fill="#594370" />
+          <ellipse cx="0" cy="5" rx="85" ry="25" fill="#957ab8" />
+          <path d="M-58,-4 Q0,-18 58,-4" fill="none" stroke="#c8b3e6" stroke-width="4" stroke-linecap="round" opacity="0.85" />
+          <ellipse cx="0" cy="4" rx="40" ry="11" fill="#121c18" />
+          <path d="M-48,-8 L-48,-18 L-24,-18 L-24,-8" fill="none" stroke="#18151c" stroke-width="6" stroke-linecap="round" />
+          <path d="M24,-8 L24,-18 L48,-18 L48,-8" fill="none" stroke="#18151c" stroke-width="6" stroke-linecap="round" />
+        </g>
+      </g>
+
+      <g class="blog-prop" data-entry-index="6" transform="translate(1325, 585) scale(0.82)">
+        <g class="blog-prop-inner">
+          <ellipse cx="0" cy="21" rx="84" ry="22" fill="#0b120f" opacity="0.75" />
+          <ellipse cx="0" cy="14" rx="84" ry="25" fill="#594370" />
+          <ellipse cx="0" cy="5" rx="85" ry="25" fill="#957ab8" />
+          <path d="M-58,-4 Q0,-18 58,-4" fill="none" stroke="#c8b3e6" stroke-width="4" stroke-linecap="round" opacity="0.85" />
+          <ellipse cx="0" cy="4" rx="40" ry="11" fill="#121c18" />
+          <path d="M-48,-8 L-48,-18 L-24,-18 L-24,-8" fill="none" stroke="#18151c" stroke-width="6" stroke-linecap="round" />
+          <path d="M24,-8 L24,-18 L48,-18 L48,-8" fill="none" stroke="#18151c" stroke-width="6" stroke-linecap="round" />
+        </g>
+      </g>
+
+      <!-- ⋆˙⟡ hongos gigantes rojos y el flotador posado encima -->
+      <g transform="translate(775, 485) scale(0.45)">
+        <path d="M-16,0 L-22,175 L22,175 L16,0 Z" fill="#89a6a2" />
+        <path d="M-115,10 C-115,-65 115,-65 115,10 C65,25 -65,25 -115,10 Z" fill="url(#mushroomCapRed)" />
+        <ellipse cx="-45" cy="-22" rx="16" ry="9" fill="#d9dedd" />
+        <ellipse cx="32" cy="-28" rx="18" ry="10" fill="#d9dedd" />
+      </g>
+
+      <g transform="translate(595, 425) scale(0.68)">
+        <path d="M-18,0 L-26,210 L26,210 L18,0 Z" fill="#96b5b0" />
+        <path d="M-125,12 C-125,-72 125,-72 125,12 C70,28 -70,28 -125,12 Z" fill="url(#mushroomCapRed)" />
+        <ellipse cx="-52" cy="-24" rx="18" ry="10" fill="#e1e8e7" />
+        <ellipse cx="18" cy="-35" rx="20" ry="11" fill="#e1e8e7" />
+        <ellipse cx="68" cy="-14" rx="15" ry="8" fill="#e1e8e7" />
+      </g>
+
+      <g transform="translate(705, 345) scale(0.95)">
+        <path d="M-20,0 L-28,275 L28,275 L20,0 Z" fill="#a2c2bd" />
+        <rect x="-26" y="-8" width="52" height="22" rx="6" fill="#b4d4cf" />
+        <path d="M-155,15 C-155,-85 155,-85 155,15 C85,34 -85,34 -155,15 Z" fill="url(#mushroomCapRed)" />
+        <ellipse cx="-68" cy="-26" rx="22" ry="11" fill="#ebf2f1" />
+        <ellipse cx="12" cy="-42" rx="24" ry="12" fill="#ebf2f1" />
+        <ellipse cx="84" cy="-18" rx="19" ry="10" fill="#ebf2f1" />
+      </g>
+
+      <g transform="translate(1075, 415) scale(0.75)">
+        <path d="M-18,0 L-26,225 L26,225 L18,0 Z" fill="#92b0ab" />
+        <path d="M-135,12 C-135,-75 135,-75 135,12 C75,28 -75,28 -135,12 Z" fill="url(#mushroomCapRed)" />
+        <ellipse cx="-55" cy="-24" rx="18" ry="10" fill="#e1e8e7" />
+        <ellipse cx="35" cy="-30" rx="21" ry="11" fill="#e1e8e7" />
+      </g>
+
+      <g class="blog-prop" data-entry-index="7" transform="translate(1025, 368) rotate(-8) scale(0.62)">
+        <g class="blog-prop-inner">
+          <ellipse cx="0" cy="20" rx="84" ry="20" fill="#3d0f0d" opacity="0.65" />
+          <ellipse cx="0" cy="14" rx="84" ry="25" fill="#594370" />
+          <ellipse cx="0" cy="5" rx="85" ry="25" fill="#957ab8" />
+          <path d="M-58,-4 Q0,-18 58,-4" fill="none" stroke="#c8b3e6" stroke-width="4" stroke-linecap="round" opacity="0.85" />
+          <ellipse cx="0" cy="4" rx="40" ry="11" fill="#7a221e" />
+          <path d="M-48,-8 L-48,-18 L-24,-18 L-24,-8" fill="none" stroke="#18151c" stroke-width="6" stroke-linecap="round" />
+          <path d="M24,-8 L24,-18 L48,-18 L48,-8" fill="none" stroke="#18151c" stroke-width="6" stroke-linecap="round" />
+        </g>
+      </g>
+
+      <g transform="translate(205, 375) scale(1.18)">
+        <path d="M-20,0 L-30,275 L30,275 L20,0 Z" fill="#9ab8b3" />
+        <rect x="-27" y="-8" width="54" height="24" rx="6" fill="#acc9c4" />
+        <path d="M-160,16 C-160,-88 160,-88 160,16 C88,36 -88,36 -160,16 Z" fill="url(#mushroomCapRed)" />
+        <ellipse cx="-72" cy="-25" rx="24" ry="12" fill="#e6eded" />
+        <ellipse cx="15" cy="-42" rx="26" ry="13" fill="#e6eded" />
+        <ellipse cx="92" cy="-15" rx="20" ry="10" fill="#e6eded" />
+      </g>
+
+      <!-- ༘⋆ flotadores meciéndose suavemente dentro del río turquesa -->
+      <g class="blog-prop" data-entry-index="0" transform="translate(835, 628)">
+        <g class="blog-prop-inner float-bob-1">
+          <ellipse cx="0" cy="24" rx="88" ry="24" fill="#235751" opacity="0.55" />
+          <ellipse cx="0" cy="14" rx="84" ry="25" fill="#594370" />
+          <ellipse cx="0" cy="5" rx="85" ry="25" fill="#957ab8" />
+          <path d="M-58,-4 Q0,-18 58,-4" fill="none" stroke="#c8b3e6" stroke-width="4" stroke-linecap="round" opacity="0.85" />
+          <ellipse cx="0" cy="4" rx="40" ry="11" fill="#469c92" />
+          <path d="M-48,-8 L-48,-18 L-24,-18 L-24,-8" fill="none" stroke="#18151c" stroke-width="6" stroke-linecap="round" />
+          <path d="M24,-8 L24,-18 L48,-18 L48,-8" fill="none" stroke="#18151c" stroke-width="6" stroke-linecap="round" />
+        </g>
+      </g>
+
+      <g class="blog-prop" data-entry-index="1" transform="translate(615, 685) scale(1.06)">
+        <g class="blog-prop-inner float-bob-2">
+          <ellipse cx="0" cy="25" rx="90" ry="26" fill="#235751" opacity="0.55" />
+          <ellipse cx="0" cy="15" rx="86" ry="26" fill="#513c66" />
+          <ellipse cx="0" cy="6" rx="88" ry="26" fill="#8f73b3" />
+          <path d="M-60,-4 Q0,-19 60,-4" fill="none" stroke="#c8b3e6" stroke-width="4" stroke-linecap="round" opacity="0.85" />
+          <ellipse cx="0" cy="5" rx="42" ry="12" fill="#469c92" />
+          <path d="M-50,-9 L-50,-20 L-24,-20 L-24,-9" fill="none" stroke="#18151c" stroke-width="6" stroke-linecap="round" />
+          <path d="M24,-9 L24,-20 L50,-20 L50,-9" fill="none" stroke="#18151c" stroke-width="6" stroke-linecap="round" />
+        </g>
+      </g>
+
+      <g class="blog-prop" data-entry-index="2" transform="translate(415, 765) scale(1.12)">
+        <g class="blog-prop-inner float-bob-3">
+          <ellipse cx="0" cy="25" rx="90" ry="26" fill="#235751" opacity="0.55" />
+          <ellipse cx="0" cy="15" rx="86" ry="26" fill="#513c66" />
+          <ellipse cx="0" cy="6" rx="88" ry="26" fill="#8f73b3" />
+          <path d="M-60,-4 Q0,-19 60,-4" fill="none" stroke="#c8b3e6" stroke-width="4" stroke-linecap="round" opacity="0.85" />
+          <ellipse cx="0" cy="5" rx="42" ry="12" fill="#469c92" />
+          <path d="M-50,-9 L-50,-20 L-24,-20 L-24,-9" fill="none" stroke="#18151c" stroke-width="6" stroke-linecap="round" />
+          <path d="M24,-9 L24,-20 L50,-20 L50,-9" fill="none" stroke="#18151c" stroke-width="6" stroke-linecap="round" />
+        </g>
+      </g>
+
+      <g class="blog-prop" data-entry-index="3" transform="translate(1022, 646) scale(0.95)">
+        <g class="blog-prop-inner float-bob-4">
+          <ellipse cx="0" cy="24" rx="88" ry="24" fill="#235751" opacity="0.55" />
+          <ellipse cx="0" cy="14" rx="84" ry="25" fill="#594370" />
+          <ellipse cx="0" cy="5" rx="85" ry="25" fill="#957ab8" />
+          <path d="M-58,-4 Q0,-18 58,-4" fill="none" stroke="#c8b3e6" stroke-width="4" stroke-linecap="round" opacity="0.85" />
+          <ellipse cx="0" cy="4" rx="40" ry="11" fill="#469c92" />
+          <path d="M-48,-8 L-48,-18 L-24,-18 L-24,-8" fill="none" stroke="#18151c" stroke-width="6" stroke-linecap="round" />
+          <path d="M24,-8 L24,-18 L48,-18 L48,-8" fill="none" stroke="#18151c" stroke-width="6" stroke-linecap="round" />
+        </g>
+      </g>
+
+      <!-- ⋆˙⟡ neblina baja, hongo gigante derecho y briznas de primer plano -->
+      <ellipse cx="520" cy="690" rx="380" ry="55" fill="#b8ebe5" opacity="0.2" filter="url(#fogBlur)" pointer-events="none" />
+      <ellipse cx="1060" cy="640" rx="320" ry="50" fill="#b8ebe5" opacity="0.18" filter="url(#fogBlur)" pointer-events="none" />
+
+      <g transform="translate(1165, 110) scale(1.65)" pointer-events="none">
+        <path d="M-24,0 L-34,390 L34,390 L24,0 Z" fill="#9ab8b3" />
+        <rect x="-32" y="-10" width="64" height="28" rx="8" fill="#b4d1cc" />
+        <path d="M-210,18 C-210,-110 210,-110 210,18 C115,44 -115,44 -210,18 Z" fill="#82a39e" />
+      </g>
+
+      <g pointer-events="none">
+        <path d="M960,900 Q1080,695 1440,655 L1440,900 Z" fill="#0f1814" />
+        <path d="M975,895 L962,845 L988,885 L985,825 L1005,875 L1015,810 L1028,865 L1045,795 L1052,855 L1075,780 L1080,842 L1110,765 L1112,830 L1145,750 L1144,815 L1182,732 L1178,798 L1220,715 L1215,782 L1260,698 L1255,765 L1305,682 L1298,748 L1350,668 L1342,735 L1398,655 L1388,722 L1440,645 L1440,900 Z"
+              fill="#14211b" />
+      </g>
+    </svg>
+  </div>
+
+  <!-- ༘⋆ viñeta suave, cortina de transición y botones de navegación -->
+  <div class="dream-vignette"></div>
+  <div id="water-fade"></div>
+
+  <div id="ui-overlay">
+    <header class="header">
+      <h1 class="title">Level 37 — Poolrooms</h1>
+      <p id="pool-subtitle" class="subtitle">click the pool steps under the handrails to go down into the water</p>
+    </header>
+
+    <footer class="footer">
+      <div class="footer-left">
+        <button id="btn-back-stairs" class="nav-pill hidden">Back to Stairs</button>
+        <a href="../index.html?inside=1" class="nav-pill">Back to House</a>
+      </div>
+    </footer>
+  </div>
+
+  <!-- ⋆˙⟡ tarjeta emergente donde se lee cada recuerdo -->
+  <div id="entry-modal" class="hidden">
+    <div class="entry-card">
+      <span id="entry-tag" class="entry-tag">Poolrooms • Favorite Smells & Tastes</span>
+      <h2 id="entry-title">Título de la entrada</h2>
+      <p id="entry-date" class="entry-date">December 9, 2026</p>
+      <div id="entry-body" class="entry-body">Contenido...</div>
+      <button id="btn-close-entry" class="nav-pill">Close Memory</button>
+    </div>
+  </div>
+
+  <script>
+    // ⋆˙⟡ lista de recuerdos que guarda cada uno de los 8 flotadores
+    const POOL_ENTRIES = [
+      {
+        tag: 'Purple Float #1 • Favorite Smells',
+        title: 'Chlorine, wet tiles & rainy afternoons',
+        date: 'December 9, 2026',
+        body: 'Aquí puedes escribir tu primera entrada sobre tus olores favoritos (por ejemplo, el olor a piscina limpia, tierra mojada después de llover, vainilla o café recién hecho).\n\nCada flotador morado en este río lento guarda un recuerdo distinto.'
+      },
+      {
+        tag: 'Purple Float #2 • Favorite Tastes',
+        title: 'Cold sweet drinks & childhood snacks',
+        date: 'December 9, 2026',
+        body: 'Aquí puedes escribir tu entrada sobre tus sabores favoritos.\n\nSolo tienes que editar este texto cada vez que quieras publicar un recuerdo nuevo.'
+      },
+      {
+        tag: 'Purple Float #3 • Favorite Smells',
+        title: 'Fresh laundry & vanilla at dusk',
+        date: 'December 9, 2026',
+        body: 'Entrada del flotador morado adelante a la izquierda en el río lento.'
+      },
+      {
+        tag: 'Purple Float #4 • Favorite Tastes',
+        title: 'Warm pastries & rainy day tea',
+        date: 'December 9, 2026',
+        body: 'Entrada del flotador morado a la derecha del río lento.'
+      },
+      {
+        tag: 'Purple Float #5 • Grass Hill Left',
+        title: 'Damp earth & quiet mornings',
+        date: 'December 9, 2026',
+        body: 'Entrada del flotador descansando sobre el pasto oscuro de la colina izquierda.'
+      },
+      {
+        tag: 'Purple Float #6 • Distant Hill',
+        title: 'Echoes across the empty pool',
+        date: 'December 9, 2026',
+        body: 'Entrada del flotador pequeño en la colina del fondo.'
+      },
+      {
+        tag: 'Purple Float #7 • Grass Hill Right',
+        title: 'Sweet nostalgia & late night air',
+        date: 'December 9, 2026',
+        body: 'Entrada del flotador en el pasto oscuro de la derecha.'
+      },
+      {
+        tag: 'Purple Float #8 • Mushroom Cap',
+        title: 'A strange dream above the water',
+        date: 'December 9, 2026',
+        body: 'Entrada del flotador misterioso posado encima del hongo gigante.'
+      }
+    ];
+
+    const stairsHotspot = document.getElementById('pool-stairs-hotspot');
+    const backStairsBtn = document.getElementById('btn-back-stairs');
+    const waterFade = document.getElementById('water-fade');
+    const subtitleEl = document.getElementById('pool-subtitle');
+
+    const entryModal = document.getElementById('entry-modal');
+    const entryTag = document.getElementById('entry-tag');
+    const entryTitle = document.getElementById('entry-title');
+    const entryDate = document.getElementById('entry-date');
+    const entryBody = document.getElementById('entry-body');
+    const closeEntryBtn = document.getElementById('btn-close-entry');
+
+    // ༘⋆ baja hacia el río subterráneo al tocar los escalones
+    stairsHotspot.addEventListener('click', () => {
+      waterFade.classList.add('active');
+      setTimeout(() => {
+        document.body.classList.remove('view-entrance');
+        document.body.classList.add('view-river');
+        backStairsBtn.classList.remove('hidden');
+        subtitleEl.textContent = 'click the purple tubes to read favorite smells & tastes';
+
+        setTimeout(() => {
+          waterFade.classList.remove('active');
+        }, 120);
+      }, 420);
+    });
+
+    // ⋆˙⟡ sube de vuelta a la entrada de los pasamanos
+    backStairsBtn.addEventListener('click', () => {
+      waterFade.classList.add('active');
+      setTimeout(() => {
+        document.body.classList.remove('view-river');
+        document.body.classList.add('view-entrance');
+        backStairsBtn.classList.add('hidden');
+        subtitleEl.textContent = 'click the pool steps under the handrails to go down into the water';
+
+        setTimeout(() => {
+          waterFade.classList.remove('active');
+        }, 120);
+      }, 420);
+    });
+
+    // ༘⋆ abre la tarjeta con la historia del flotador que toques
+    document.querySelectorAll('.blog-prop').forEach((prop) => {
+      prop.addEventListener('click', () => {
+        const idx = Number(prop.dataset.entryIndex) || 0;
+        const entry = POOL_ENTRIES[idx];
+        if (!entry) return;
+
+        entryTag.textContent = entry.tag;
+        entryTitle.textContent = entry.title;
+        entryDate.textContent = entry.date;
+        entryBody.textContent = entry.body;
+        entryModal.classList.remove('hidden');
+      });
+    });
+
+    // ⋆˙⟡ cierra la tarjeta con el botón o tocando fuera de ella
+    closeEntryBtn.addEventListener('click', () => {
+      entryModal.classList.add('hidden');
+    });
+
+    entryModal.addEventListener('click', (e) => {
+      if (e.target === entryModal) {
+        entryModal.classList.add('hidden');
+      }
+    });
+  </script>
+</body>
+</html>

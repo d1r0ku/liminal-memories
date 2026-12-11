@@ -5,13 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Liminal Memories — by Soku</title>
 
-	<!-- Google Font: Quicksand 500, 600, 700 -->
+  <!-- ⋆˙⟡ fuente principal y hoja de estilos -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="style.css">
 
+  <!-- ༘⋆ mapa de importación para usar three.js desde cdn -->
   <script type="importmap">
     {
       "imports": {
@@ -23,9 +24,7 @@
 </head>
 <body class="theme-day view-outside">
 
-  <!-- ==========================================
-       VIEW 1: THE ICONIC LIMINAL PERSPECTIVE
-  =========================================== -->
+  <!-- ⋆˙⟡ vista 1: paisaje exterior con la casa roja liminal, el camino y las señales -->
   <div id="landscape-background">
     <div class="celestial moon"></div>
     <div class="celestial sun"></div>
@@ -62,20 +61,18 @@
           <line x1="0" y1="3.5" x2="10" y2="3.5" stroke="#dcd6c8" stroke-width="0.6" />
         </pattern>
 
-	      <!-- Recorte exacto del marco de la puerta principal para que Soku se asome desde adentro -->
+        <!-- ༘⋆ recorte del marco de la puerta para que soku se asome desde adentro -->
         <clipPath id="frontDoorClip">
           <rect x="0" y="0" width="22" height="34" />
         </clipPath>
       </defs>
 
-	    <!-- ==========================================
-			 1. LA CASA ROJA LIMINAL
-		=========================================== -->
+      <!-- ⋆˙⟡ la casa roja liminal con su torre izquierda, ventanas y puerta -->
       <g id="interactive-house" class="house-group" transform="translate(602, 268)">
         <g class="house-shell">
           <ellipse cx="118" cy="118" rx="112" ry="5" fill="#2f4210" opacity="0.55" />
 
-	        <!-- ALA DERECHA -->
+          <!-- ༘⋆ ala derecha de la casa -->
           <g id="house-right-wing">
             <rect x="65" y="56" width="155" height="62" fill="#f2efe9" />
             <rect x="65" y="56" width="155" height="62" fill="url(#sidingLines)" opacity="0.6" />
@@ -86,7 +83,7 @@
             <line x1="58" y1="16" x2="218" y2="16" stroke="#d93b2e" stroke-width="1.5" />
           </g>
 
-	        <!-- TORRE IZQUIERDA -->
+          <!-- ⋆˙⟡ torre puntiaguda de la izquierda -->
           <g id="house-left-tower">
             <polygon points="48,2 8,56 8,118 94,118 94,56" fill="#f7f5f0" />
             <polygon points="48,2 8,56 8,118 94,118 94,56" fill="url(#sidingLines)" opacity="0.55" />
@@ -103,7 +100,7 @@
           <rect x="104" y="82" width="28" height="36" fill="#dcd6ca" />
         </g>
 
-	      <!-- VENTANAS -->
+        <!-- ༘⋆ ventanas que cambian de color entre día y noche -->
         <g>
           <rect x="166" y="75" width="24" height="26" fill="#232c33" />
           <rect x="168" y="77" width="20" height="22" class="window-pane" />
@@ -124,57 +121,47 @@
           <line x1="36" y1="81" x2="60" y2="81" stroke="#f7f5f0" stroke-width="2.2" class="window-frame" />
         </g>
 
-	      <!-- PUERTA CENTRAL + SOKU ASOMÁNDOSE EN HOVER -->
+        <!-- ⋆˙⟡ puerta principal con soku asomándose al pasar el cursor -->
         <g id="interactive-door-unit" transform="translate(107, 84)">
           <rect x="0" y="0" width="22" height="34" fill="#1a110b" />
           <rect id="hallway-light-fill" x="0" y="0" width="22" height="34" fill="url(#doorHallwayLight)" />
 
-	        <!-- Muñequita de Soku asomándose por el pasillo cuando se abre la puerta -->
+          <!-- ༘⋆ muñequita de soku saludando desde el pasillo -->
           <g clip-path="url(#frontDoorClip)">
             <g id="soku-porch-peek">
-              <!-- Cabello crespo pelirrojo atrás -->
               <circle cx="9.2" cy="14.5" r="3.4" fill="#5c2028" />
               <circle cx="14.8" cy="14.5" r="3.4" fill="#5c2028" />
               <circle cx="9.0" cy="18.2" r="2.9" fill="#4a181f" />
               <circle cx="15.0" cy="18.2" r="2.9" fill="#4a181f" />
               <circle cx="12.0" cy="11.2" r="4.3" fill="#6b252e" />
 
-              <!-- Saco #4D1E28 con filo blanco -->
               <path d="M7.5,20.5 Q12,19 16.5,20.5 L17.3,31 L6.7,31 Z" fill="#4D1E28" />
               <path d="M10.4,19.6 Q12,20.8 13.6,19.6" fill="none" stroke="#f5f5f5" stroke-width="0.9" />
-              <!-- Pantalón #120F0F -->
               <rect x="8.2" y="30.5" width="7.6" height="4" fill="#120F0F" />
 
-              <!-- Cuello y choker -->
               <rect x="10.8" y="17.8" width="2.4" height="2.4" fill="#d9a886" />
               <line x1="10.6" y1="18.9" x2="13.4" y2="18.9" stroke="#161616" stroke-width="0.8" />
 
-              <!-- Carita -->
               <ellipse cx="12" cy="14.6" rx="3.3" ry="3.7" fill="#e2b494" />
-              <!-- Crespos en la frente -->
               <circle cx="9.5" cy="11.8" r="1.6" fill="#6b252e" />
               <circle cx="12.0" cy="11.2" r="1.8" fill="#7a2e38" />
               <circle cx="14.5" cy="11.8" r="1.6" fill="#6b252e" />
 
-              <!-- Cejas pobladas -->
               <path d="M9.6,13.3 Q10.6,12.9 11.4,13.4" stroke="#241714" stroke-width="0.65" fill="none" />
               <path d="M12.6,13.4 Q13.4,12.9 14.4,13.3" stroke="#241714" stroke-width="0.65" fill="none" />
 
-              <!-- Ojos oscuros -->
               <circle cx="10.5" cy="14.6" r="0.65" fill="#1a1210" />
               <circle cx="13.5" cy="14.6" r="0.65" fill="#1a1210" />
 
-              <!-- Gafas redondas -->
               <circle cx="10.5" cy="14.6" r="1.25" fill="none" stroke="#3b2f26" stroke-width="0.38" />
               <circle cx="13.5" cy="14.6" r="1.25" fill="none" stroke="#3b2f26" stroke-width="0.38" />
               <line x1="11.75" y1="14.5" x2="12.25" y2="14.5" stroke="#3b2f26" stroke-width="0.38" />
 
-              <!-- Sonrisita sutil -->
               <path d="M11.1,16.5 Q12,17.2 12.9,16.5" stroke="#9c5d52" stroke-width="0.45" fill="none" stroke-linecap="round" />
             </g>
           </g>
 
-	        <!-- Hoja de la puerta -->
+          <!-- ⋆˙⟡ hoja de madera de la puerta que se abre en perspectiva -->
           <g id="door-panel-leaf">
             <rect x="0" y="0" width="22" height="34" fill="#3a2318" stroke="#24150e" stroke-width="0.8" />
             <rect x="3" y="3.5" width="6.5" height="12" fill="#4a2e20" />
@@ -186,38 +173,25 @@
         </g>
       </g>
 
-	    <!-- ==========================================
-			 2. LA COLINA CON HORIZONTE CURVO SUAVE
-		=========================================== -->
+      <!-- ༘⋆ colina verde y sendero curvo hacia la casa -->
       <path id="hill-back" d="M-20,388 Q720,381 1460,388 L1460,920 L-20,920 Z" />
 
       <path d="M510,900 C610,680 688,530 708,385 L716,385 C696,530 635,680 545,900 Z" fill="#2b3d0e" opacity="0.32" />
       <path d="M930,900 C830,680 752,530 732,385 L736,385 C758,530 845,680 950,900 Z" fill="#2b3d0e" opacity="0.22" />
 
-	    <!-- ==========================================
-			 3. EL CAMINO CON CURVA DE PERSPECTIVA REAL
-		=========================================== -->
       <path d="M708,385 C692,520 620,680 508,900 L932,900 C820,680 748,520 732,385 Z" fill="#8d9678" opacity="0.45" />
       <path id="road-path" d="M710,385 C695,520 625,680 518,900 L922,900 C815,680 745,520 730,385 Z" fill="url(#pathGradient)" />
 
-	    <!-- ==========================================
-			 4. CERCAS BLANCAS
-		=========================================== -->
+      <!-- ⋆˙⟡ contenedores donde el script dibuja las cercas blancas y las señales -->
       <g id="fences-container" class="fences-layer"></g>
-
-	    <!-- ==========================================
-			 5. SEÑALES LIMINALES EN PRIMER PLANO
-		=========================================== -->
       <g id="signs-container"></g>
     </svg>
   </div>
 
-  <!-- Capa de transición suave al cruzar el umbral -->
+  <!-- ༘⋆ capa oscura de transición al cruzar la puerta -->
   <div id="doorway-fade"></div>
 
-  <!-- ==========================================
-       VIEW 2: ICONIC LIMINAL BASEMENT (LEVEL 0)
-  =========================================== -->
+  <!-- ⋆˙⟡ vista 2: sótano liminal (level 0) con las escaleras y el cuarto azul -->
   <div id="basement-interior">
     <svg class="basement-svg" viewBox="0 0 1280 720" preserveAspectRatio="xMidYMid slice">
       <defs>
@@ -263,7 +237,7 @@
           <stop offset="100%" stop-color="#3c5e7d" />
         </linearGradient>
 
-	      <!-- Haz de luz natural bajando desde el piso de arriba (Modo Noche) -->
+        <!-- ༘⋆ luz cálida bajando por las escaleras en modo noche -->
         <linearGradient id="stairsUpstairsLight" x1="0" y1="0" x2="0" y2="1">
           <stop offset="0%" stop-color="#fff6d6" stop-opacity="0.88" />
           <stop offset="28%" stop-color="#ffd97d" stop-opacity="0.52" />
@@ -271,19 +245,17 @@
           <stop offset="100%" stop-color="#d99f3b" stop-opacity="0" />
         </linearGradient>
 
-	      <!-- Resplandor radial suave en el descanso superior -->
         <radialGradient id="stairsSourceGlow" cx="0.5" cy="0.15" r="0.55">
           <stop offset="0%" stop-color="#fffbe6" stop-opacity="0.95" />
           <stop offset="45%" stop-color="#ffe18c" stop-opacity="0.45" />
           <stop offset="100%" stop-color="#ffd166" stop-opacity="0" />
         </radialGradient>
 
-	      <!-- Recorte exacto al hueco de la escalera -->
         <clipPath id="stairwellClip">
           <polygon points="525,75 660,65 735,105 735,485 525,485" />
         </clipPath>
 
-	      <!-- Derrame de luz azul sobre la alfombra en la noche -->
+        <!-- ⋆˙⟡ reflejo azul sobre la alfombra en modo noche -->
         <radialGradient id="blueSpillGlow" cx="0.5" cy="0.15" r="0.65">
           <stop offset="0%" stop-color="#7ec3ff" stop-opacity="0.45" />
           <stop offset="55%" stop-color="#4e8bc2" stop-opacity="0.18" />
@@ -295,23 +267,18 @@
         </pattern>
       </defs>
 
-	    <!-- ==========================================
-			 CAPA PRINCIPAL DEL SÓTANO
-		=========================================== -->
+      <!-- ༘⋆ estructura base del sótano: techo, paredes, puertas, escalera y alfombra -->
       <g class="basement-ambient">
         <rect width="1280" height="720" fill="#9c8e78" />
         <polygon points="0,0 1280,0 1280,145 735,105 660,65 525,75 260,155 0,140" fill="url(#ceilingGrad)" />
 
-	      <!-- ZONA IZQUIERDA -->
         <polygon points="0,140 265,155 265,455 0,468" fill="#a89c87" />
 
-	      <!-- Hueco de puerta oscuro extremo izquierdo -->
         <polygon points="16,188 128,192 128,462 16,468" fill="#171410" />
         <polygon points="16,188 26,189 26,467 16,468" fill="#4f483e" />
         <polygon points="82,202 112,200 112,455 82,458" fill="#3b362f" />
         <polygon points="112,200 124,193 124,462 112,455" fill="#70685c" />
 
-	      <!-- Puerta blanca con persianas -->
         <polygon points="148,193 234,196 234,456 148,461" fill="#cfc9be" stroke="#9e9689" stroke-width="2" />
         <rect x="157" y="205" width="68" height="108" fill="#c4bdb2" />
         <rect x="157" y="205" width="68" height="108" fill="url(#louverSlats)" />
@@ -319,11 +286,9 @@
         <rect x="157" y="330" width="68" height="114" fill="url(#louverSlats)" />
         <circle cx="224" cy="324" r="3.5" fill="#787166" />
 
-	      <!-- Columna saliente -->
         <polygon points="265,155 340,162 340,455 265,455" fill="#b5a994" />
         <polygon points="340,162 346,162 346,455 340,455" fill="#918673" />
 
-	      <!-- PARED CENTRAL-IZQUIERDA Y ESCALERA -->
         <polygon points="346,162 525,135 525,485 346,455" fill="url(#creamWallMain)" />
         <polygon points="485,142 525,135 525,485 495,485" fill="#8f826d" opacity="0.55" />
 
@@ -331,7 +296,7 @@
         <polygon points="660,65 735,105 735,485 650,240 650,125" fill="#5c5246" />
         <polygon points="525,75 552,125 552,485 525,485" fill="#473f35" />
 
-	      <!-- PELDAÑOS ALFOMBRADOS -->
+        <!-- ⋆˙⟡ escalones alfombrados y baranda de madera -->
         <g id="carpet-stairs">
           <polygon points="552,222 650,222 656,242 548,242" fill="#6b5d4b" />
           <polygon points="548,242 656,242 662,265 545,265" fill="#544839" />
@@ -349,7 +314,6 @@
           <polygon points="532,472 748,472 752,498 532,498" fill="#73634f" />
         </g>
 
-	      <!-- BARANDA DE MADERA MIEL -->
         <g id="wooden-banister">
           <polygon points="542,275 562,275 562,505 542,505" fill="#2e261d" opacity="0.45" />
           <polygon points="524,255 542,235 554,242 538,266" fill="#8f5826" />
@@ -360,27 +324,19 @@
           <polygon points="502,438 517,438 518,512 512,512" fill="#875222" />
         </g>
 
-	      <!-- Pared divisoria entre escalera y cuarto azul -->
         <polygon points="735,105 815,112 815,505 735,485" fill="#b5a893" />
-
-	      <!-- Pared derecha principal -->
         <polygon points="815,112 1280,145 1280,525 815,505" fill="url(#creamWallRight)" />
 
-	      <!-- ALFOMBRA BEIGE AMPLIA -->
         <polygon points="0,468 265,455 532,498 752,498 838,502 1154,504 1280,525 1280,720 0,720" fill="url(#carpetGrad)" />
 
         <polyline points="0,468 265,455 516,496" fill="none" stroke="#857761" stroke-width="4" opacity="0.6" />
         <polyline points="752,498 838,502 1154,504 1280,525" fill="none" stroke="#857761" stroke-width="4" opacity="0.6" />
 
-	      <!-- Tapete semicircular al pie de la escalera -->
         <ellipse cx="645" cy="506" rx="108" ry="13" fill="#6b5842" />
         <path d="M537,506 Q645,522 753,506" fill="none" stroke="#4f402f" stroke-width="2" />
       </g>
 
-	    <!-- ==========================================
-			 ELEMENTOS DINÁMICOS DE NOCHE
-		=========================================== -->
-	    <!-- A) PUERTA TÉTRICA DE LA IZQUIERDA (Se cierra en la noche) -->
+      <!-- ༘⋆ puerta izquierda cerrada y luz de las escaleras en modo noche -->
       <g id="left-dark-door-leaf">
         <polygon points="22,189 124,193 124,462 22,467" fill="#2d2924" stroke="#171411" stroke-width="2" />
         <polygon points="36,208 110,211 110,312 36,310" fill="#24211d" stroke="#3b3630" stroke-width="1.2" />
@@ -388,13 +344,12 @@
         <circle cx="113" cy="322" r="3.2" fill="#5e574e" />
       </g>
 
-	    <!-- B) LUZ ENCENDIDA ARRIBA DE LAS ESCALERAS -->
       <g id="stairs-night-light" clip-path="url(#stairwellClip)">
         <polygon points="515,60 745,60 745,445 515,445" fill="url(#stairsUpstairsLight)" />
         <ellipse cx="615" cy="115" rx="125" ry="75" fill="url(#stairsSourceGlow)" />
       </g>
 
-	    <!-- C) CUARTO AZUL FLUORESCENTE + ARMARIO INTERACTIVO CON SOKU -->
+      <!-- ⋆˙⟡ cuarto azul fluorescente con el armario y soku adentro -->
       <g id="blue-fluorescent-room">
         <polygon points="852,135 1138,132 1138,498 852,502" fill="url(#blueRoomWall)" />
         <polygon points="852,432 1138,432 1138,502 852,502" fill="url(#blueRoomFloor)" />
@@ -402,33 +357,26 @@
         <ellipse cx="995" cy="185" rx="115" ry="38" fill="#d9f0ff" opacity="0.55" />
         <rect x="938" y="154" width="36" height="8" rx="3" fill="#bce3ff" opacity="0.85" />
 
-	      <!-- Lavadora / Secadora al fondo izquierda -->
         <polygon points="878,348 926,345 926,435 878,438" fill="#a8d1f0" />
         <polygon points="878,348 926,345 918,338 878,340" fill="#d4ecff" />
         <line x1="902" y1="347" x2="902" y2="436" stroke="#6c9bc2" stroke-width="1.5" />
 
-	      <!-- ARMARIO BLANCO-AZULADO CON INTERIOR PROFUNDO -->
+        <!-- ༘⋆ armario blanco-azulado donde soku busca cosas de día y se esconde de noche -->
         <g id="blue-room-wardrobe">
-          <!-- Interior oscuro del armario (se ve cuando Soku abre la puerta o deja una rendija) -->
           <rect x="928" y="255" width="156" height="178" fill="#1b2c3d" />
-          <!-- Estante superior y percheros tenues adentro -->
           <rect x="932" y="286" width="148" height="4" fill="#2d465e" />
           <line x1="934" y1="296" x2="1078" y2="296" stroke="#456585" stroke-width="2" />
-          <!-- Borde superior del mueble -->
           <rect x="928" y="252" width="156" height="5" fill="#e6f5ff" />
 
-          <!-- PUERTA IZQUIERDA DEL ARMARIO (Cerrada) -->
           <g id="wardrobe-left-door">
             <rect x="928" y="255" width="77" height="178" fill="#cbe6fa" stroke="#8ab4d6" stroke-width="1" />
             <rect x="998" y="342" width="2.5" height="12" rx="1" fill="#638eb3" />
           </g>
 
-          <!-- MECHÓN DE CRESPOS PELIRROJOS + SIMBOLITOS DE SUSTO EN MODO NOCHE -->
+          <!-- ⋆˙⟡ mechón de crespos y simbolitos de susto en modo noche -->
           <g id="soku-hiding-curls">
-            <!-- Sombra suave dentro de la rendija del armario -->
             <ellipse cx="1013" cy="322" rx="10" ry="17" fill="#0d151f" opacity="0.88" />
 
-            <!-- Mechón de crespos pelirrojos limpio asomándose por la rendija -->
             <circle cx="1008.2" cy="308" r="3.6" fill="#591e26" />
             <circle cx="1006.4" cy="312.5" r="4.1" fill="#782b35" />
             <circle cx="1007.8" cy="317.5" r="4.3" fill="#8c3540" />
@@ -436,9 +384,7 @@
             <circle cx="1007.9" cy="327.5" r="3.7" fill="#782b35" />
             <circle cx="1006.7" cy="332" r="3.1" fill="#4f1a21" />
 
-            <!-- Simbolitos estilo anime de susto / escalofrío encima del armario -->
             <g class="scared-anime-marks">
-              <!-- 1. Rayitas de escalofrío / terror (arriba a la izquierda del armario) -->
               <g stroke="#1b2c3d" stroke-width="2" stroke-linecap="round" opacity="0.85">
                 <line x1="922" y1="224" x2="918" y2="242" />
                 <line x1="928" y1="222" x2="924" y2="241" />
@@ -447,7 +393,6 @@
                 <line x1="946" y1="224" x2="942" y2="242" />
               </g>
 
-              <!-- 2. Gotitas de sudor frío saltando arriba a la derecha (justo sobre donde estás escondida) -->
               <g fill="#e6f5ff" stroke="#1b2c3d" stroke-width="1.6" stroke-linejoin="round">
                 <path d="M1018,238 C1016,227 1022,218 1026,216 C1027,222 1023,234 1018,238 Z" />
                 <path d="M1025,241 C1028,232 1036,227 1041,227 C1039,233 1031,240 1025,241 Z" />
@@ -456,58 +401,43 @@
             </g>
           </g>
 
-          <!-- PUERTA DERECHA DEL ARMARIO (Abierta a medio camino de día, casi cerrada de noche) -->
           <g id="wardrobe-right-door">
             <rect x="1006" y="255" width="78" height="178" fill="#cbe6fa" stroke="#7da8cc" stroke-width="1.2" />
-	          <!-- Grosor del canto de la puerta al abrirse -->
             <rect x="1006" y="255" width="4" height="178" fill="#a4cbe8" />
-	          <!-- Manija -->
             <rect x="1012" y="342" width="2.5" height="12" rx="1" fill="#638eb3" />
           </g>
         </g>
 
-	      <!-- SOKU DE ESPALDAS ABRIENDO EL ARMARIO (Visible de DÍA) -->
+        <!-- ༘⋆ soku de espaldas abriendo el armario en modo día -->
         <g id="soku-blue-room-day">
-          <!-- Sombra suave de contacto en el piso azul -->
           <ellipse cx="1028" cy="466" rx="22" ry="5.5" fill="#233d54" opacity="0.55" />
 
-          <!-- Zapatos negros -->
           <ellipse cx="1020.5" cy="464" rx="6.5" ry="3.2" fill="#0d0d0d" />
           <ellipse cx="1035.5" cy="464" rx="6.5" ry="3.2" fill="#0d0d0d" />
 
-          <!-- Pantalón ancho fluido (#120F0F) con separación limpia -->
           <path d="M1014,394 L1026.8,394 L1026.2,462 L1013,462 Z" fill="#120F0F" />
           <path d="M1029.2,394 L1042,394 L1043,462 L1029.8,462 Z" fill="#171313" />
 
-          <!-- Filo de camiseta blanca asomando bajo el saco -->
           <path d="M1011,391 Q1028,395 1045,391 L1044,396 Q1028,400 1012,396 Z" fill="#f2f4f7" />
           <line x1="1012" y1="393.5" x2="1044" y2="393.5" stroke="#cbd2d9" stroke-width="0.9" />
 
-          <!-- Brazo izquierdo relajado al costado con caída natural y puño blanco -->
           <path d="M1013,343 C1006,352 1004,366 1006,381 L1012,381 C1011,368 1012,357 1016,349 Z" fill="#421922" />
           <rect x="1006.2" y="380" width="5.6" height="2.2" rx="1" fill="#f2f4f7" />
           <circle cx="1009" cy="384.2" r="3.1" fill="#d9a886" />
 
-          <!-- Brazo derecho bajando desde el hombro hasta el codo y subiendo hacia la puerta -->
           <path d="M1042,344 L1047,361 L1054,353 L1057.5,357 L1048.5,368.5 C1046.5,370.5 1043.5,369.5 1042.5,366.5 L1038.5,351 Z" fill="#421922" />
-          <!-- Puñito blanco en la muñeca derecha -->
           <rect x="1052.5" y="352" width="4.5" height="2" rx="1" transform="rotate(42 1054.5 353)" fill="#f2f4f7" />
-          <!-- Manita tomando el borde de la puerta abierta -->
           <circle cx="1056.8" cy="354.5" r="3.1" fill="#d9a886" />
 
-          <!-- Saco suelto color #4D1E28 (de espaldas) -->
           <path d="M1012,339 Q1028,335 1044,339 L1046.5,392 Q1028,395 1009.5,392 Z" fill="#4D1E28" />
-          <!-- Pliegues suaves del tejido del saco -->
           <path d="M1018,348 Q1016.5,370 1017.5,389" stroke="#38141c" stroke-width="1.4" fill="none" />
           <path d="M1038,348 Q1039.5,370 1038.5,389" stroke="#38141c" stroke-width="1.4" fill="none" />
-          <!-- Cuello blanco asomando atrás -->
           <path d="M1022,337 Q1028,340 1034,337" stroke="#f2f4f7" stroke-width="2" fill="none" />
 
-          <!-- MELENA CRESPA PELIRROJA VOLUMINOSA HASTA LOS HOMBROS -->
+          <!-- ⋆˙⟡ melena crespa pelirroja vista desde atrás -->
           <g id="soku-back-curls">
             <path d="M1013,312 C1007,322 1006,338 1011,349 C1018,353 1038,353 1045,349 C1050,338 1049,322 1043,312 C1037,302 1019,302 1013,312 Z" fill="#591e26" />
 
-	          <!-- Nube de rizos exteriores -->
             <circle cx="1015" cy="311" r="6.8" fill="#6b252e" />
             <circle cx="1028" cy="306" r="7.8" fill="#752933" />
             <circle cx="1041" cy="311" r="6.8" fill="#6b252e" />
@@ -523,7 +453,6 @@
             <circle cx="1036" cy="346" r="6.0" fill="#591e26" />
             <circle cx="1044" cy="342" r="5.8" fill="#4f1a21" />
 
-	          <!-- Rizos internos y textura -->
             <circle cx="1022" cy="318" r="5.8" fill="#7d2d37" />
             <circle cx="1034" cy="318" r="5.8" fill="#7d2d37" />
             <circle cx="1018" cy="329" r="5.6" fill="#6e2630" />
@@ -532,21 +461,18 @@
             <circle cx="1024" cy="339" r="5.4" fill="#66232c" />
             <circle cx="1032" cy="339" r="5.4" fill="#66232c" />
 
-	          <!-- Brillos suaves sobre los crespos -->
             <path d="M1017,309 Q1028,304 1039,309" stroke="#9e434f" stroke-width="1.6" fill="none" stroke-linecap="round" />
             <path d="M1014,322 Q1019,319 1023,323" stroke="#943b47" stroke-width="1.3" fill="none" stroke-linecap="round" />
             <path d="M1033,323 Q1038,319 1042,322" stroke="#943b47" stroke-width="1.3" fill="none" stroke-linecap="round" />
           </g>
         </g>
 
-	      <!-- Pared lateral derecha interna del cuarto -->
         <polygon points="1102,132 1138,132 1138,502 1102,445" fill="#6d99bf" />
       </g>
 
-	    <!-- Reflejo de luz azul proyectado sobre la alfombra en la noche -->
+      <!-- ༘⋆ reflejo azul en el suelo, marco del cuarto y grano analógico -->
       <polygon id="blue-room-floor-spill" points="845,502 1145,504 1235,720 755,720" fill="url(#blueSpillGlow)" />
 
-	    <!-- MARCO DE PUERTA DOBLE Y HOJA ABIERTA -->
       <g id="blue-room-doorframe">
         <polygon points="838,122 1154,118 1154,504 1138,504 1138,132 852,135 852,502 838,502" fill="#cfc4b0" stroke="#9e927e" stroke-width="1.5" class="doorframe-trim" />
         <polygon points="852,135 876,144 876,494 852,502" fill="#d4cfc5" stroke="#968f82" stroke-width="1.2" />
@@ -554,21 +480,19 @@
         <polygon points="856,318 871,320 871,472 856,478" fill="#bfb9ae" />
         <rect x="851" y="182" width="4" height="11" fill="#b3924c" />
         <rect x="851" y="395" width="4" height="11" fill="#b3924c" />
-	      <!-- Pomo montado directamente sobre el borde de la puerta abierta -->
         <ellipse cx="873.2" cy="322" rx="2.2" ry="3.2" fill="#9c834c" />
         <polygon points="1126,133 1138,132 1138,504 1126,500" fill="#bfb9ae" stroke="#8a8377" stroke-width="1" />
       </g>
 
-	    <!-- Textura de ruido fotográfico sutil -->
       <rect width="1280" height="720" fill="#ffffff" opacity="0.035" filter="url(#analogGrain)" />
     </svg>
     <div class="flash-vignette"></div>
   </div>
 
-  <!-- Transparent 3D Canvas -->
+  <!-- ⋆˙⟡ lienzo 3d transparente donde flotan las 4 cajitas -->
   <canvas id="webgl-canvas"></canvas>
 
-  <!-- UI Overlay -->
+  <!-- ༘⋆ interfaz superpuesta: título y botones inferiores -->
   <div id="ui-container">
     <header class="header">
       <h1 class="title">Liminal memories</h1>
@@ -590,264 +514,266 @@
     </footer>
   </div>
 
-  <!-- Generador procedural de cercas + señales -->
+  <!-- ⋆˙⟡ script que construye las cercas en perspectiva y las señales liminales -->
   <script>
     (function buildLiminalLandscape() {
-	    const svgNS = 'http://www.w3.org/2000/svg';
-	    const createEl = (tag, attrs) => {
-		    const el = document.createElementNS(svgNS, tag);
-		    for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, v);
-		    return el;
-	    };
+      const svgNS = 'http://www.w3.org/2000/svg';
+      const createEl = (tag, attrs) => {
+        const el = document.createElementNS(svgNS, tag);
+        for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, v);
+        return el;
+      };
 
-	    function getFencePoint(t, side) {
-		    const p = Math.pow(t, 0.62);
-		    const p0 = side === 'left' ? { x: 475, y: 920 } : { x: 965, y: 920 };
-		    const p1 = side === 'left' ? { x: 615, y: 690 } : { x: 825, y: 690 };
-		    const p2 = side === 'left' ? { x: 692, y: 525 } : { x: 748, y: 525 };
-		    const p3 = side === 'left' ? { x: 709, y: 386 } : { x: 731, y: 386 };
+      // ༘⋆ calcula cada punto de la curva cúbica para la cerca izquierda y derecha
+      function getFencePoint(t, side) {
+        const p = Math.pow(t, 0.62);
+        const p0 = side === 'left' ? { x: 475, y: 920 } : { x: 965, y: 920 };
+        const p1 = side === 'left' ? { x: 615, y: 690 } : { x: 825, y: 690 };
+        const p2 = side === 'left' ? { x: 692, y: 525 } : { x: 748, y: 525 };
+        const p3 = side === 'left' ? { x: 709, y: 386 } : { x: 731, y: 386 };
 
-		    const u = 1 - p;
-		    const x = u*u*u*p0.x + 3*u*u*p*p1.x + 3*u*p*p*p2.x + p*p*p*p3.x;
-		    const y = u*u*u*p0.y + 3*u*u*p*p1.y + 3*u*p*p*p2.y + p*p*p*p3.y;
-		    const scale = Math.max(0.065, 1 - p * 0.935);
-		    return { x, y, scale, p };
-	    }
+        const u = 1 - p;
+        const x = u*u*u*p0.x + 3*u*u*p*p1.x + 3*u*p*p*p2.x + p*p*p*p3.x;
+        const y = u*u*u*p0.y + 3*u*u*p*p1.y + 3*u*p*p*p2.y + p*p*p*p3.y;
+        const scale = Math.max(0.065, 1 - p * 0.935);
+        return { x, y, scale, p };
+      }
 
-	    // 1. CERCAS BLANCAS
-	    const fencesContainer = document.getElementById('fences-container');
-	    if (fencesContainer) {
-		    ['left', 'right'].forEach(side => {
-			    const group = createEl('g', { class: `fence-${side}` });
-			    const steps = 46;
-			    const points = [];
+      // ⋆˙⟡ genera los rieles y postes de las cercas blancas
+      const fencesContainer = document.getElementById('fences-container');
+      if (fencesContainer) {
+        ['left', 'right'].forEach(side => {
+          const group = createEl('g', { class: `fence-${side}` });
+          const steps = 46;
+          const points = [];
 
-			    for (let i = 0; i <= steps; i++) {
-				    points.push(getFencePoint(i / steps, side));
-			    }
+          for (let i = 0; i <= steps; i++) {
+            points.push(getFencePoint(i / steps, side));
+          }
 
-			    const topRailPts = [];
-			    const botRailPts = [];
-			    points.forEach(pt => {
-				    const h = 155 * pt.scale;
-				    topRailPts.push(`${pt.x.toFixed(1)},${(pt.y - h * 0.72).toFixed(1)}`);
-				    botRailPts.push(`${pt.x.toFixed(1)},${(pt.y - h * 0.28).toFixed(1)}`);
-			    });
+          const topRailPts = [];
+          const botRailPts = [];
+          points.forEach(pt => {
+            const h = 155 * pt.scale;
+            topRailPts.push(`${pt.x.toFixed(1)},${(pt.y - h * 0.72).toFixed(1)}`);
+            botRailPts.push(`${pt.x.toFixed(1)},${(pt.y - h * 0.28).toFixed(1)}`);
+          });
 
-			    for (let i = points.length - 1; i >= 0; i--) {
-				    const pt = points[i];
-				    const h = 155 * pt.scale;
-				    const thick = Math.max(1.2, 13 * pt.scale);
-				    topRailPts.push(`${pt.x.toFixed(1)},${(pt.y - h * 0.72 + thick).toFixed(1)}`);
-				    botRailPts.push(`${pt.x.toFixed(1)},${(pt.y - h * 0.28 + thick).toFixed(1)}`);
-			    }
+          for (let i = points.length - 1; i >= 0; i--) {
+            const pt = points[i];
+            const h = 155 * pt.scale;
+            const thick = Math.max(1.2, 13 * pt.scale);
+            topRailPts.push(`${pt.x.toFixed(1)},${(pt.y - h * 0.72 + thick).toFixed(1)}`);
+            botRailPts.push(`${pt.x.toFixed(1)},${(pt.y - h * 0.28 + thick).toFixed(1)}`);
+          }
 
-			    group.appendChild(createEl('polygon', { points: topRailPts.join(' '), fill: '#dde2e6' }));
-			    group.appendChild(createEl('polygon', { points: botRailPts.join(' '), fill: '#cfd6dc' }));
+          group.appendChild(createEl('polygon', { points: topRailPts.join(' '), fill: '#dde2e6' }));
+          group.appendChild(createEl('polygon', { points: botRailPts.join(' '), fill: '#cfd6dc' }));
 
-			    for (let i = points.length - 1; i >= 0; i--) {
-				    const pt = points[i];
-				    const w = Math.max(1.4, 17 * pt.scale);
-				    const h = 155 * pt.scale;
-				    const x = pt.x - w / 2;
-				    const yTop = pt.y - h;
+          for (let i = points.length - 1; i >= 0; i--) {
+            const pt = points[i];
+            const w = Math.max(1.4, 17 * pt.scale);
+            const h = 155 * pt.scale;
+            const x = pt.x - w / 2;
+            const yTop = pt.y - h;
 
-				    const sideOffset = (side === 'left' ? 1 : -1) * Math.max(0.6, 4.5 * pt.scale);
-				    group.appendChild(createEl('rect', {
-					    x: (x + sideOffset).toFixed(1),
-					    y: yTop.toFixed(1),
-					    width: w.toFixed(1),
-					    height: h.toFixed(1),
-					    fill: '#c3cbd3'
-				    }));
+            const sideOffset = (side === 'left' ? 1 : -1) * Math.max(0.6, 4.5 * pt.scale);
+            group.appendChild(createEl('rect', {
+              x: (x + sideOffset).toFixed(1),
+              y: yTop.toFixed(1),
+              width: w.toFixed(1),
+              height: h.toFixed(1),
+              fill: '#c3cbd3'
+            }));
 
-				    group.appendChild(createEl('rect', {
-					    x: x.toFixed(1),
-					    y: yTop.toFixed(1),
-					    width: w.toFixed(1),
-					    height: h.toFixed(1),
-					    fill: '#f5f7f9',
-					    stroke: '#d6dde3',
-					    'stroke-width': Math.max(0.2, 0.6 * pt.scale).toFixed(2)
-				    }));
-			    }
+            group.appendChild(createEl('rect', {
+              x: x.toFixed(1),
+              y: yTop.toFixed(1),
+              width: w.toFixed(1),
+              height: h.toFixed(1),
+              fill: '#f5f7f9',
+              stroke: '#d6dde3',
+              'stroke-width': Math.max(0.2, 0.6 * pt.scale).toFixed(2)
+            }));
+          }
 
-			    fencesContainer.appendChild(group);
-		    });
-	    }
+          fencesContainer.appendChild(group);
+        });
+      }
 
-	    // 2. SEÑALES APILADAS EN PRIMER PLANO
-	    const signsContainer = document.getElementById('signs-container');
-	    if (!signsContainer) return;
+      // ༘⋆ dibuja cada señal de tránsito liminal según su tipo y texto
+      const signsContainer = document.getElementById('signs-container');
+      if (!signsContainer) return;
 
-	    function createSignGraphic(spec) {
-		    const g = createEl('g', {});
+      function createSignGraphic(spec) {
+        const g = createEl('g', {});
 
-		    const poleH = spec.poleH || 175;
-		    g.appendChild(createEl('rect', {
-			    x: -3.2, y: 10, width: 6.4, height: poleH,
-			    fill: '#6d7985'
-		    }));
+        const poleH = spec.poleH || 175;
+        g.appendChild(createEl('rect', {
+          x: -3.2, y: 10, width: 6.4, height: poleH,
+          fill: '#6d7985'
+        }));
 
-		    const textAttrs = (y, size, fill = '#111') => ({
-			    x: 0, y,
-			    'font-family': "'Quicksand', sans-serif",
-			    'font-weight': '700',
-			    'font-size': size,
-			    fill,
-			    'text-anchor': 'middle'
-		    });
+        const textAttrs = (y, size, fill = '#111') => ({
+          x: 0, y,
+          'font-family': "'Quicksand', sans-serif",
+          'font-weight': '700',
+          'font-size': size,
+          fill,
+          'text-anchor': 'middle'
+        });
 
-		    if (spec.kind === 'diamond') {
-			    g.appendChild(createEl('polygon', {
-				    points: '0,-40 40,0 0,40 -40,0',
-				    fill: '#e5aa38', stroke: '#1d1d1b', 'stroke-width': '2.5'
-			    }));
-			    g.appendChild(createEl('polygon', {
-				    points: '0,-33 33,0 0,33 -33,0',
-				    fill: 'none', stroke: '#1d1d1b', 'stroke-width': '1.2'
-			    }));
+        if (spec.kind === 'diamond') {
+          g.appendChild(createEl('polygon', {
+            points: '0,-40 40,0 0,40 -40,0',
+            fill: '#e5aa38', stroke: '#1d1d1b', 'stroke-width': '2.5'
+          }));
+          g.appendChild(createEl('polygon', {
+            points: '0,-33 33,0 0,33 -33,0',
+            fill: 'none', stroke: '#1d1d1b', 'stroke-width': '1.2'
+          }));
 
-			    if (spec.symbol === 'uturn') {
-				    g.appendChild(createEl('path', {
-					    d: 'M8,12 L8,-4 C8,-12 -8,-12 -8,-4 L-8,10 M-14,5 L-8,12 L-2,5',
-					    fill: 'none', stroke: '#111', 'stroke-width': '4.2',
-					    'stroke-linecap': 'round', 'stroke-linejoin': 'round'
-				    }));
-			    } else if (spec.symbol === 'winding') {
-				    g.appendChild(createEl('path', {
-					    d: 'M-4,16 C-12,8 12,4 4,-4 C-4,-10 6,-15 0,-20 M-5,-15 L0,-21 L5,-15',
-					    fill: 'none', stroke: '#111', 'stroke-width': '3.5',
-					    'stroke-linecap': 'round', 'stroke-linejoin': 'round'
-				    }));
-			    } else if (spec.symbol === 'bang') {
-				    g.appendChild(createEl('rect', { x: -3.2, y: -19, width: 6.4, height: 23, rx: 2, fill: '#111' }));
-				    g.appendChild(createEl('circle', { cx: 0, cy: 13, r: 3.8, fill: '#111' }));
-			    } else if (spec.symbol === 'question') {
-				    const t = createEl('text', textAttrs(13, 36));
-				    t.textContent = '?';
-				    g.appendChild(t);
-			    } else if (spec.arrowUp) {
-				    const t1 = createEl('text', textAttrs(-8, spec.s1 || 16));
-				    t1.textContent = spec.l1;
-				    const t2 = createEl('text', textAttrs(5, spec.s2 || 10));
-				    t2.textContent = spec.l2;
-				    g.appendChild(t1);
-				    g.appendChild(t2);
-				    g.appendChild(createEl('path', {
-					    d: 'M0,23 L0,12 M-5,17 L0,12 L5,17',
-					    stroke: '#111', 'stroke-width': '2.5', fill: 'none',
-					    'stroke-linecap': 'round', 'stroke-linejoin': 'round'
-				    }));
-			    } else {
-				    const y1 = spec.y1 !== undefined ? spec.y1 : -3.5;
-				    const y2 = spec.y2 !== undefined ? spec.y2 : 11.5;
-				    const t1 = createEl('text', textAttrs(y1, spec.s1 || 13.5));
-				    t1.textContent = spec.l1;
-				    g.appendChild(t1);
+          if (spec.symbol === 'uturn') {
+            g.appendChild(createEl('path', {
+              d: 'M8,12 L8,-4 C8,-12 -8,-12 -8,-4 L-8,10 M-14,5 L-8,12 L-2,5',
+              fill: 'none', stroke: '#111', 'stroke-width': '4.2',
+              'stroke-linecap': 'round', 'stroke-linejoin': 'round'
+            }));
+          } else if (spec.symbol === 'winding') {
+            g.appendChild(createEl('path', {
+              d: 'M-4,16 C-12,8 12,4 4,-4 C-4,-10 6,-15 0,-20 M-5,-15 L0,-21 L5,-15',
+              fill: 'none', stroke: '#111', 'stroke-width': '3.5',
+              'stroke-linecap': 'round', 'stroke-linejoin': 'round'
+            }));
+          } else if (spec.symbol === 'bang') {
+            g.appendChild(createEl('rect', { x: -3.2, y: -19, width: 6.4, height: 23, rx: 2, fill: '#111' }));
+            g.appendChild(createEl('circle', { cx: 0, cy: 13, r: 3.8, fill: '#111' }));
+          } else if (spec.symbol === 'question') {
+            const t = createEl('text', textAttrs(13, 36));
+            t.textContent = '?';
+            g.appendChild(t);
+          } else if (spec.arrowUp) {
+            const t1 = createEl('text', textAttrs(-8, spec.s1 || 16));
+            t1.textContent = spec.l1;
+            const t2 = createEl('text', textAttrs(5, spec.s2 || 10));
+            t2.textContent = spec.l2;
+            g.appendChild(t1);
+            g.appendChild(t2);
+            g.appendChild(createEl('path', {
+              d: 'M0,23 L0,12 M-5,17 L0,12 L5,17',
+              stroke: '#111', 'stroke-width': '2.5', fill: 'none',
+              'stroke-linecap': 'round', 'stroke-linejoin': 'round'
+            }));
+          } else {
+            const y1 = spec.y1 !== undefined ? spec.y1 : -3.5;
+            const y2 = spec.y2 !== undefined ? spec.y2 : 11.5;
+            const t1 = createEl('text', textAttrs(y1, spec.s1 || 13.5));
+            t1.textContent = spec.l1;
+            g.appendChild(t1);
 
-				    if (spec.l2) {
-					    const t2 = createEl('text', textAttrs(y2, spec.s2 || 12));
-					    t2.textContent = spec.l2;
-					    g.appendChild(t2);
-				    }
-			    }
-		    } else if (spec.kind === 'whiteRect') {
-			    g.appendChild(createEl('rect', {
-				    x: -25, y: -35, width: 50, height: 70, rx: 4,
-				    fill: '#f8fafc', stroke: '#1d1d1b', 'stroke-width': '2.5'
-			    }));
-			    g.appendChild(createEl('rect', {
-				    x: -21, y: -31, width: 42, height: 62, rx: 2.5,
-				    fill: 'none', stroke: '#1d1d1b', 'stroke-width': '1'
-			    }));
-			    const t1 = createEl('text', textAttrs(-15, 8.5));
-			    t1.textContent = spec.l1;
-			    const t2 = createEl('text', textAttrs(-3, 8.5));
-			    t2.textContent = spec.l2;
-			    const t3 = createEl('text', textAttrs(21, spec.s3 || 20));
-			    t3.textContent = spec.l3;
-			    g.appendChild(t1);
-			    g.appendChild(t2);
-			    g.appendChild(t3);
-		    } else if (spec.kind === 'blackBoard') {
-			    g.appendChild(createEl('rect', {
-				    x: -40, y: -21, width: 80, height: 42, rx: 4,
-				    fill: '#1b2229', stroke: '#f8fafc', 'stroke-width': '2'
-			    }));
+            if (spec.l2) {
+              const t2 = createEl('text', textAttrs(y2, spec.s2 || 12));
+              t2.textContent = spec.l2;
+              g.appendChild(t2);
+            }
+          }
+        } else if (spec.kind === 'whiteRect') {
+          g.appendChild(createEl('rect', {
+            x: -25, y: -35, width: 50, height: 70, rx: 4,
+            fill: '#f8fafc', stroke: '#1d1d1b', 'stroke-width': '2.5'
+          }));
+          g.appendChild(createEl('rect', {
+            x: -21, y: -31, width: 42, height: 62, rx: 2.5,
+            fill: 'none', stroke: '#1d1d1b', 'stroke-width': '1'
+          }));
+          const t1 = createEl('text', textAttrs(-15, 8.5));
+          t1.textContent = spec.l1;
+          const t2 = createEl('text', textAttrs(-3, 8.5));
+          t2.textContent = spec.l2;
+          const t3 = createEl('text', textAttrs(21, spec.s3 || 20));
+          t3.textContent = spec.l3;
+          g.appendChild(t1);
+          g.appendChild(t2);
+          g.appendChild(t3);
+        } else if (spec.kind === 'blackBoard') {
+          g.appendChild(createEl('rect', {
+            x: -40, y: -21, width: 80, height: 42, rx: 4,
+            fill: '#1b2229', stroke: '#f8fafc', 'stroke-width': '2'
+          }));
 
-			    if (spec.arrowLeft) {
-				    const t1 = createEl('text', textAttrs(-4, 9, '#f8fafc'));
-				    t1.textContent = spec.l1;
-				    g.appendChild(t1);
-				    g.appendChild(createEl('path', {
-					    d: 'M18,9 L-18,9 M-10,3 L-18,9 L-10,15',
-					    stroke: '#f8fafc', 'stroke-width': '3', fill: 'none',
-					    'stroke-linecap': 'round', 'stroke-linejoin': 'round'
-				    }));
-			    } else {
-				    const t1 = createEl('text', textAttrs(-2.5, 10.5, '#f8fafc'));
-				    t1.textContent = spec.l1;
-				    const t2 = createEl('text', textAttrs(10.5, 10.5, '#e5aa38'));
-				    t2.textContent = spec.l2 || '';
-				    g.appendChild(t1);
-				    g.appendChild(t2);
-			    }
-		    } else if (spec.kind === 'redStop') {
-			    g.appendChild(createEl('polygon', {
-				    points: '-14,-33 14,-33 33,-14 33,14 14,33 -14,33 -33,14 -33,-14',
-				    fill: '#b52822', stroke: '#f8fafc', 'stroke-width': '2.5'
-			    }));
-			    const t1 = createEl('text', textAttrs(spec.l2 ? -3 : 6, spec.s1 || 15.5, '#f8fafc'));
-			    t1.textContent = spec.l1;
-			    g.appendChild(t1);
-			    if (spec.l2) {
-				    const t2 = createEl('text', textAttrs(13.5, spec.s2 || 14.5, '#f8fafc'));
-				    t2.textContent = spec.l2;
-				    g.appendChild(t2);
-			    }
-		    }
+          if (spec.arrowLeft) {
+            const t1 = createEl('text', textAttrs(-4, 9, '#f8fafc'));
+            t1.textContent = spec.l1;
+            g.appendChild(t1);
+            g.appendChild(createEl('path', {
+              d: 'M18,9 L-18,9 M-10,3 L-18,9 L-10,15',
+              stroke: '#f8fafc', 'stroke-width': '3', fill: 'none',
+              'stroke-linecap': 'round', 'stroke-linejoin': 'round'
+            }));
+          } else {
+            const t1 = createEl('text', textAttrs(-2.5, 10.5, '#f8fafc'));
+            t1.textContent = spec.l1;
+            const t2 = createEl('text', textAttrs(10.5, 10.5, '#e5aa38'));
+            t2.textContent = spec.l2 || '';
+            g.appendChild(t1);
+            g.appendChild(t2);
+          }
+        } else if (spec.kind === 'redStop') {
+          g.appendChild(createEl('polygon', {
+            points: '-14,-33 14,-33 33,-14 33,14 14,33 -14,33 -33,14 -33,-14',
+            fill: '#b52822', stroke: '#f8fafc', 'stroke-width': '2.5'
+          }));
+          const t1 = createEl('text', textAttrs(spec.l2 ? -3 : 6, spec.s1 || 15.5, '#f8fafc'));
+          t1.textContent = spec.l1;
+          g.appendChild(t1);
+          if (spec.l2) {
+            const t2 = createEl('text', textAttrs(13.5, spec.s2 || 14.5, '#f8fafc'));
+            t2.textContent = spec.l2;
+            g.appendChild(t2);
+          }
+        }
 
-		    return g;
-	    }
+        return g;
+      }
 
-	    const foregroundClusters = [
-		    { x: 455, y: 635, scale: 0.78, rot: -11, poleH: 250, spec: { kind: 'diamond', symbol: 'question' } },
-		    { x: 350, y: 650, scale: 0.84, rot: 8,   poleH: 230, spec: { kind: 'blackBoard', l1: 'LOST', l2: 'TIME' } },
-		    { x: 245, y: 675, scale: 0.80, rot: -14, poleH: 210, spec: { kind: 'diamond', symbol: 'winding' } },
+      // ⋆˙⟡ posiciones y textos de las señales apiladas en primer plano
+      const foregroundClusters = [
+        { x: 455, y: 635, scale: 0.78, rot: -11, poleH: 250, spec: { kind: 'diamond', symbol: 'question' } },
+        { x: 350, y: 650, scale: 0.84, rot: 8,   poleH: 230, spec: { kind: 'blackBoard', l1: 'LOST', l2: 'TIME' } },
+        { x: 245, y: 675, scale: 0.80, rot: -14, poleH: 210, spec: { kind: 'diamond', symbol: 'winding' } },
 
-		    { x: 985, y: 632, scale: 0.78, rot: 12,  poleH: 255, spec: { kind: 'diamond', l1: 'DEJA', l2: 'VU', s1: 14, s2: 14, y1: -3.5, y2: 12.5 } },
-		    { x: 1090, y: 648, scale: 0.84, rot: -9, poleH: 235, spec: { kind: 'whiteRect', l1: 'DISTANCE', l2: 'LEFT', l3: '???', s3: 17 } },
-		    { x: 1195, y: 672, scale: 0.80, rot: 15, poleH: 215, spec: { kind: 'diamond', symbol: 'winding' } },
+        { x: 985, y: 632, scale: 0.78, rot: 12,  poleH: 255, spec: { kind: 'diamond', l1: 'DEJA', l2: 'VU', s1: 14, s2: 14, y1: -3.5, y2: 12.5 } },
+        { x: 1090, y: 648, scale: 0.84, rot: -9, poleH: 235, spec: { kind: 'whiteRect', l1: 'DISTANCE', l2: 'LEFT', l3: '???', s3: 17 } },
+        { x: 1195, y: 672, scale: 0.80, rot: 15, poleH: 215, spec: { kind: 'diamond', symbol: 'winding' } },
 
-		    { x: 420, y: 685, scale: 0.95, rot: 6,   poleH: 225, spec: { kind: 'diamond', l1: '19', l2: 'YEARS', s1: 16, s2: 10, arrowUp: true } },
-		    { x: 300, y: 700, scale: 0.92, rot: -7,  poleH: 210, spec: { kind: 'redStop', l1: 'TURN', l2: 'BACK', s1: 15, s2: 14.5 } },
-		    { x: 185, y: 720, scale: 0.96, rot: 11,  poleH: 195, spec: { kind: 'diamond', symbol: 'bang' } },
+        { x: 420, y: 685, scale: 0.95, rot: 6,   poleH: 225, spec: { kind: 'diamond', l1: '19', l2: 'YEARS', s1: 16, s2: 10, arrowUp: true } },
+        { x: 300, y: 700, scale: 0.92, rot: -7,  poleH: 210, spec: { kind: 'redStop', l1: 'TURN', l2: 'BACK', s1: 15, s2: 14.5 } },
+        { x: 185, y: 720, scale: 0.96, rot: 11,  poleH: 195, spec: { kind: 'diamond', symbol: 'bang' } },
 
-		    { x: 1020, y: 682, scale: 0.95, rot: -6, poleH: 230, spec: { kind: 'blackBoard', l1: 'TO HOUSE', arrowLeft: true } },
-		    { x: 1140, y: 698, scale: 0.92, rot: 8,  poleH: 215, spec: { kind: 'diamond', l1: 'DEAD', l2: 'END', s1: 14, s2: 14, y1: -3.5, y2: 12.5 } },
-		    { x: 1255, y: 718, scale: 0.96, rot: -12, poleH: 200, spec: { kind: 'redStop', l1: 'NO', l2: 'EXIT', s1: 16, s2: 15 } },
+        { x: 1020, y: 682, scale: 0.95, rot: -6, poleH: 230, spec: { kind: 'blackBoard', l1: 'TO HOUSE', arrowLeft: true } },
+        { x: 1140, y: 698, scale: 0.92, rot: 8,  poleH: 215, spec: { kind: 'diamond', l1: 'DEAD', l2: 'END', s1: 14, s2: 14, y1: -3.5, y2: 12.5 } },
+        { x: 1255, y: 718, scale: 0.96, rot: -12, poleH: 200, spec: { kind: 'redStop', l1: 'NO', l2: 'EXIT', s1: 16, s2: 15 } },
 
-		    { x: 465, y: 755, scale: 1.08, rot: -5,  poleH: 180, spec: { kind: 'blackBoard', l1: 'KEEP', l2: 'WALKING' } },
-		    { x: 365, y: 735, scale: 1.14, rot: 4,   poleH: 200, spec: { kind: 'whiteRect', l1: 'SPEED', l2: 'LIMIT', l3: '100' } },
-		    { x: 255, y: 775, scale: 1.05, rot: -9,  poleH: 165, spec: { kind: 'whiteRect', l1: 'SPEED', l2: 'LIMIT', l3: '0' } },
-		    { x: 140, y: 760, scale: 1.10, rot: -4,  poleH: 180, spec: { kind: 'blackBoard', l1: 'REMEMBER', l2: 'THIS?' } },
+        { x: 465, y: 755, scale: 1.08, rot: -5,  poleH: 180, spec: { kind: 'blackBoard', l1: 'KEEP', l2: 'WALKING' } },
+        { x: 365, y: 735, scale: 1.14, rot: 4,   poleH: 200, spec: { kind: 'whiteRect', l1: 'SPEED', l2: 'LIMIT', l3: '100' } },
+        { x: 255, y: 775, scale: 1.05, rot: -9,  poleH: 165, spec: { kind: 'whiteRect', l1: 'SPEED', l2: 'LIMIT', l3: '0' } },
+        { x: 140, y: 760, scale: 1.10, rot: -4,  poleH: 180, spec: { kind: 'blackBoard', l1: 'REMEMBER', l2: 'THIS?' } },
 
-		    { x: 975, y: 755, scale: 1.08, rot: 5,   poleH: 180, spec: { kind: 'diamond', symbol: 'uturn' } },
-		    { x: 1075, y: 732, scale: 1.14, rot: -5, poleH: 205, spec: { kind: 'redStop', l1: 'WRONG', l2: 'WAY', s1: 14, s2: 14.5 } },
-		    { x: 1185, y: 775, scale: 1.05, rot: 9,  poleH: 165, spec: { kind: 'diamond', l1: 'ARE YOU', l2: 'AWAKE?', s1: 11.5, s2: 11.5, y1: -3, y2: 11.5 } },
-		    { x: 1300, y: 762, scale: 1.10, rot: 4,  poleH: 180, spec: { kind: 'diamond', symbol: 'bang' } }
-	    ];
+        { x: 975, y: 755, scale: 1.08, rot: 5,   poleH: 180, spec: { kind: 'diamond', symbol: 'uturn' } },
+        { x: 1075, y: 732, scale: 1.14, rot: -5, poleH: 205, spec: { kind: 'redStop', l1: 'WRONG', l2: 'WAY', s1: 14, s2: 14.5 } },
+        { x: 1185, y: 775, scale: 1.05, rot: 9,  poleH: 165, spec: { kind: 'diamond', l1: 'ARE YOU', l2: 'AWAKE?', s1: 11.5, s2: 11.5, y1: -3, y2: 11.5 } },
+        { x: 1300, y: 762, scale: 1.10, rot: 4,  poleH: 180, spec: { kind: 'diamond', symbol: 'bang' } }
+      ];
 
-	    foregroundClusters.forEach(item => {
-		    const wrapper = createEl('g', {
-			    class: 'road-sign-group',
-			    transform: `translate(${item.x}, ${item.y}) scale(${item.scale}) rotate(${item.rot})`
-		    });
+      foregroundClusters.forEach(item => {
+        const wrapper = createEl('g', {
+          class: 'road-sign-group',
+          transform: `translate(${item.x}, ${item.y}) scale(${item.scale}) rotate(${item.rot})`
+        });
 
-		    wrapper.appendChild(createSignGraphic({ ...item.spec, poleH: item.poleH }));
-		    signsContainer.appendChild(wrapper);
-	    });
+        wrapper.appendChild(createSignGraphic({ ...item.spec, poleH: item.poleH }));
+        signsContainer.appendChild(wrapper);
+      });
     })();
   </script>
 
